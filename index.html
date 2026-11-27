@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bima | Toko Kaos</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Pirata+One&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08050d;--panel:#160b28;--ungu:#7c3aed;--muda:#c4a5fa;--teks:#f3eefc;--redup:#ab9dc4;--garis:#3a2560;--judul:"Pirata One",Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Manrope,system-ui,sans-serif;line-height:1.6;color:var(--teks);background:radial-gradient(800px 700px at 80% 0,#2e1263,transparent 70%),radial-gradient(700px 700px at 0 60%,#1f0b45,transparent 70%),var(--bg);overflow-x:hidden}
+[hidden]{display:none!important}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--muda);outline-offset:3px}
+h1,h2,h3,.logo{font-family:var(--judul);font-weight:400;line-height:1.1}
+h2{font-size:2.6rem;margin-bottom:16px}
+.wrap{max-width:1200px;margin:auto;padding:64px 20px 0}
+.loader{position:fixed;inset:0;z-index:99;background:var(--bg);display:grid;place-items:center;font:5rem var(--judul);pointer-events:none;animation:hilang .5s .9s forwards}
+@keyframes hilang{to{opacity:0;visibility:hidden}}
+header{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:20px;padding:12px 20px;background:#08050de6;border-bottom:1px solid var(--garis)}
+.logo{font-size:2rem;text-decoration:none;margin-right:auto;animation:nyala 2s infinite alternate}
+@keyframes nyala{to{text-shadow:0 0 24px var(--ungu),0 0 48px var(--ungu)}}
+nav{display:flex;gap:20px}
+nav a{text-decoration:none;color:var(--redup)}
+.btn,.chip{position:relative;overflow:hidden;border:1px solid var(--garis);background:var(--panel);border-radius:10px;padding:9px 16px;font-weight:700;text-decoration:none;text-align:center;transition:transform .15s,box-shadow .2s}
+.btn:hover,.chip:hover{border-color:var(--muda);transform:translateY(-2px)}
+.btn:active,.chip:active{transform:scale(.95)}
+.utama{background:linear-gradient(110deg,#6d28d9,#a23bec,#6d28d9);background-size:200%;border:0;box-shadow:0 6px 24px #7c3aed77;animation:alir 3s linear infinite}
+@keyframes alir{to{background-position:-200% 0}}
+.chip[aria-pressed=true]{background:var(--teks);color:var(--bg)}
+button:disabled{opacity:.35;cursor:not-allowed}
+.baris{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px;padding-top:24px}
+h1{font-size:clamp(4rem,10vw,8rem);text-shadow:0 0 40px var(--ungu)}
+.hero p{color:var(--redup);max-width:40ch;margin:12px 0 24px}
+.panggung{position:relative;width:min(100%,430px);aspect-ratio:1;margin:auto;touch-action:pan-y;cursor:grab;user-select:none;background:radial-gradient(circle,#9b5cff88,transparent 68%)}
+.gantung{position:absolute;inset:0;transform-origin:50% 0;animation:ayun 5s ease-in-out infinite}
+@keyframes ayun{25%{rotate:2deg}75%{rotate:-2deg}}
+.gantung img,.foto img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 2px #c4a5fa) drop-shadow(0 14px 26px #7c3aed99)}
+.tengah{justify-content:center;text-align:center;margin-top:12px}
+.jalan{overflow:hidden;background:var(--ungu);margin-top:48px;padding:8px 0;white-space:nowrap}
+.jalan div{display:inline-block;font:1.6rem var(--judul);animation:geser 24s linear infinite}
+@keyframes geser{to{transform:translateX(-50%)}}
+input,select{width:100%;background:var(--bg);border:1px solid var(--garis);border-radius:10px;padding:11px 13px}
+#cari{max-width:320px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px;margin-top:24px}
+.kartu{position:relative;display:flex;flex-direction:column;gap:12px;padding:18px;border:1px solid var(--garis);border-radius:20px;background:#160b28cc;animation:muncul .5s both;transition:box-shadow .3s,border-color .3s}
+.kartu:hover,.kartu.sorot{border-color:var(--muda);box-shadow:0 0 40px #7c3aed88}
+@keyframes muncul{from{opacity:0;transform:translateY(24px)}}
+.foto{display:block;width:100%;aspect-ratio:1;border:0;background:radial-gradient(circle,#9b5cff66,transparent 68%);cursor:zoom-in}
+.foto span{display:block;width:100%;height:100%;animation:apung 4s ease-in-out infinite}
+.foto:hover img{scale:1.08}
+.foto img{transition:scale .3s}
+@keyframes apung{50%{transform:translateY(-10px) rotate(1.5deg)}}
+.suka{position:absolute;top:14px;right:14px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid var(--garis);background:var(--bg);color:#6f6288;font-size:1.2rem}
+.suka[aria-pressed=true]{color:#f472b6;animation:detak .4s}
+@keyframes detak{50%{scale:1.35}}
+.kartu h3{font-size:2rem}
+.kartu p{color:var(--redup);flex:1}
+.kartu .harga{flex:0;color:var(--muda);font-weight:800}
+.goyang{animation:goyang .4s}
+@keyframes goyang{25%{translate:-8px}75%{translate:8px}}
+.jumlah{display:inline-flex;align-items:center;gap:10px}
+.jumlah button{width:36px;height:36px;border-radius:8px;border:1px solid var(--garis);background:var(--panel)}
+ol{padding-left:22px}
+details{border-bottom:1px solid var(--garis);padding:14px 0}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--redup);margin-top:6px}
+.formulir{display:grid;gap:12px;max-width:460px}
+label{display:grid;gap:4px;font-weight:700;font-size:.9rem}
+footer{text-align:center;color:var(--redup);font-size:.85rem;padding:48px 20px 100px;max-width:640px;margin:auto}
+.melayang{position:fixed;bottom:16px;z-index:8;height:52px;border-radius:99px;border:0;display:grid;place-items:center;font-weight:800;text-decoration:none}
+.wa{right:16px;padding:0 22px;background:#16a34a;animation:denyut 2s infinite}
+@keyframes denyut{0%{box-shadow:0 0 0 0 #16a34aaa}80%,100%{box-shadow:0 0 0 16px #16a34a00}}
+.atas{left:16px;width:52px;background:var(--ungu)}
+dialog{color:var(--teks);background:#100820;border:1px solid var(--garis);padding:20px;overflow-y:auto}
+dialog::backdrop{background:#000c}
+#keranjang{margin:0 0 0 auto;width:min(100%,430px);height:100%;height:100dvh;max-height:100%;max-width:100%}
+#keranjang[open]{animation:masuk .3s}
+@keyframes masuk{from{transform:translateX(100%)}}
+.kepala{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.item{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--garis)}
+.item img{width:60px;height:60px;object-fit:contain;background:#7c3aed44;border-radius:8px}
+.item div:nth-child(2){flex:1;line-height:1.3}
+#besar{margin:auto;width:min(94vw,600px);border-radius:18px;text-align:center}
+#area{width:min(100%,65vh);aspect-ratio:1;margin:auto;overflow:hidden;cursor:zoom-in}
+#area img{width:100%;height:100%;object-fit:contain;transition:transform .2s}
+#area.dekat{touch-action:none;cursor:zoom-out}
+#pesan{position:fixed;top:76px;left:50%;translate:-50% 0;z-index:20;width:max-content;max-width:92%;background:var(--teks);color:var(--bg);font-weight:700;padding:9px 18px;border-radius:99px;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s}
+#pesan.tampil{opacity:1}
+.percik{position:fixed;z-index:30;width:8px;height:8px;border-radius:50%;background:var(--muda);box-shadow:0 0 10px var(--ungu);pointer-events:none}
+@media(max-width:760px){nav{display:none}.hero{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.hero .baris{justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.loader{display:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="loader">Bima</div>
+
+<header>
+  <a class="logo" href="#awal">Bima</a>
+  <nav><a href="#koleksi">Koleksi</a><a href="#ukuran">Bantuan ukuran</a><a href="#tanya">Tanya jawab</a></nav>
+  <button class="btn" id="buka">Keranjang (<span id="hitung">0</span>)</button>
+</header>
+
+<main id="awal">
+  <section class="wrap hero">
+    <div>
+      <h1>Bima</h1>
+      <p>Pilih desain dan ukuran, lalu pesan lewat WhatsApp.</p>
+      <div class="baris">
+        <a class="btn utama" href="#koleksi">Lihat koleksi</a>
+        <a class="btn" data-wa="Halo Bima, saya mau tanya soal kaos." target="_blank" rel="noopener">Chat WhatsApp</a>
+        <button class="btn" id="salin">Salin nomor WA</button>
+      </div>
+    </div>
+    <div>
+      <div class="panggung" id="panggung"><div class="gantung"><img id="utamaImg" alt="" draggable="false"></div></div>
+      <div class="baris tengah"><strong id="namaUtama"></strong></div>
+      <div class="baris tengah" id="pilihan"></div>
+      <div class="baris tengah">
+        <button class="chip" id="depan">Depan</button>
+        <button class="chip" id="putar">Putar</button>
+        <button class="chip" id="belakang">Belakang</button>
+        <button class="chip" id="acak">Acak desain</button>
+        <button class="btn utama" id="pesanIni">Pesan kaos ini</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="jalan" aria-hidden="true"><div id="teksJalan"></div></div>
+
+  <section class="wrap" id="koleksi">
+    <h2>Koleksi</h2>
+    <input type="search" id="cari" placeholder="Cari nama kaos" aria-label="Cari nama kaos">
+    <div class="baris">
+      <button class="chip" data-saring="semua" aria-pressed="true">Semua</button>
+      <button class="chip" data-saring="hitam" aria-pressed="false">Hitam</button>
+      <button class="chip" data-saring="putih" aria-pressed="false">Putih</button>
+      <button class="chip" data-saring="suka" aria-pressed="false">Favorit</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p id="kosong" hidden>Tidak ada kaos yang cocok. Ubah pencarian atau pilih Semua.</p>
+  </section>
+
+  <section class="wrap" id="ukuran">
+    <h2>Bantuan ukuran</h2>
+    <p>Isi tinggi dan berat badan. Admin akan menyarankan ukuran lewat WhatsApp.</p><br>
+    <form class="formulir" id="formUkuran">
+      <label>Tinggi badan (cm)<input type="number" name="tinggi" min="80" max="230" required></label>
+      <label>Berat badan (kg)<input type="number" name="berat" min="20" max="250" required></label>
+      <button class="btn utama">Tanya ukuran</button>
+    </form>
+  </section>
+
+  <section class="wrap">
+    <h2>Cara pesan</h2>
+    <ol>
+      <li>Pilih kaos, ukuran, dan jumlah.</li>
+      <li>Buka keranjang, lalu isi nama, nomor HP, dan alamat.</li>
+      <li>Tekan tombol kirim, lalu kirim pesan yang muncul di WhatsApp.</li>
+    </ol>
+  </section>
+
+  <section class="wrap" id="tanya">
+    <h2>Tanya jawab</h2>
+    <details><summary>Berapa ongkos kirimnya?</summary><p>Ongkos kirim dihitung sesuai alamat dan dikonfirmasi admin lewat WhatsApp.</p></details>
+    <details><summary>Bagaimana cara membayar?</summary><p>Admin akan memberi tahu cara pembayaran setelah pesanan dikonfirmasi.</p></details>
+    <details><summary>Apakah stok tersedia?</summary><p>Tanyakan kepada admin. Stok dikonfirmasi sebelum kamu membayar.</p></details>
+  </section>
+</main>
+
+<footer>Bima. WhatsApp 0889-8962-1608.<br>Bukan merchandise resmi dan tidak berafiliasi dengan artis, brand, atau festival yang namanya muncul pada desain.</footer>
+
+<a class="melayang wa" data-wa="Halo Bima, saya mau pesan kaos." target="_blank" rel="noopener">WhatsApp</a>
+<button class="melayang atas" id="keAtas" aria-label="Kembali ke atas" hidden>↑</button>
+
+<dialog id="keranjang" aria-label="Keranjang">
+  <div class="kepala"><h2>Keranjang</h2><button class="btn" data-tutup>Tutup</button></div>
+  <div id="daftar"></div>
+  <p id="hampa">Keranjang masih kosong.</p>
+  <form class="formulir" id="formPesan">
+    <p>Total: <strong id="total"></strong></p>
+    <label>Nama<input name="nama" autocomplete="name" required></label>
+    <label>Nomor HP<input name="hp" type="tel" autocomplete="tel" required></label>
+    <label>Alamat lengkap<input name="alamat" autocomplete="street-address" required></label>
+    <label>Catatan (boleh kosong)<input name="catatan"></label>
+    <button class="btn utama">Kirim pesanan lewat WhatsApp</button>
+  </form>
+</dialog>
+
+<dialog id="besar" aria-label="Foto kaos">
+  <div class="kepala"><strong id="judulBesar"></strong><button class="btn" data-tutup>Tutup</button></div>
+  <div id="area"><img id="imgBesar" alt=""></div>
+  <p>Ketuk foto untuk memperbesar, lalu geser untuk melihat detail.</p>
+  <button class="chip" id="balikBesar">Lihat sisi lain</button>
+</dialog>
+
+<div id="pesan" role="status"></div>
+
+<script>
+/* ===== EDIT DI SINI ===== */
+const WA = "6288989621608";
+// harga: isi angka tanpa titik, contoh 150000. null = tanya admin.
+const PRODUK = [
+  { id:"psykotic", nama:"Osamason Psykotic", warna:"hitam", harga:null, ukuran:["S","M","L","XL","XXL"],
+    depan:"psykotic-depan.webp", belakang:"psykotic-belakang.webp",
+    info:"Kaos hitam. Cover Psykotic di depan dan daftar 17 lagu di belakang." },
+  { id:"oway", nama:"Oway", warna:"putih", harga:null, ukuran:["S","M","L","XL","XXL"],
+    depan:"oway-putih.webp", belakang:null,
+    info:"Kaos putih. Ilustrasi tembok bata dengan tulisan Rolling Loud 2026." },
+  { id:"tezzus", nama:"Tezzus Khrist", warna:"hitam", harga:null, ukuran:["S","M","L","XL","XXL"],
+    depan:"tezzus-depan.webp", belakang:"tezzus-belakang.webp",
+    info:"Kaos hitam. Tulisan merah di depan dan lukisan besar di belakang." }
+];
+/* ===== BATAS EDIT ===== */
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const tenang = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const linkWA = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const rupiah = n => "Rp" + n.toLocaleString("id-ID");
+const teksHarga = p => p.harga == null ? "Harga: tanya admin" : rupiah(p.harga);
+const cariProduk = id => PRODUK.find(p => p.id === id);
+const simpan = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const ambil = k => { try { const v = JSON.parse(localStorage.getItem(k)); return Array.isArray(v) ? v : []; } catch { return []; } };
+
+let waktuPesan;
+function beritahu(teks) {
+  const el = $("#pesan");
+  el.textContent = teks;
+  el.classList.add("tampil");
+  clearTimeout(waktuPesan);
+  waktuPesan = setTimeout(() => el.classList.remove("tampil"), 2200);
+}
+function bukaWA(teks) {
+  const a = document.createElement("a");
+  a.href = linkWA(teks); a.target = "_blank"; a.rel = "noopener";
+  a.click();
+}
+
+/* Foto boleh di folder utama atau di folder images */
+const alamatFoto = {};
+const pasang = (img, nama) => { img.dataset.nama = nama; img.src = alamatFoto[nama] || nama; };
+document.addEventListener("error", e => {
+  const img = e.target, nama = img.dataset && img.dataset.nama;
+  if (!nama) return;
+  if (!img.src.includes("/images/")) { alamatFoto[nama] = "images/" + nama; img.src = alamatFoto[nama]; }
+  else beritahu("Foto belum ditemukan: " + nama);
+}, true);
+
+$$("[data-wa]").forEach(a => a.href = linkWA(a.dataset.wa));
+$("#salin").onclick = async () => {
+  try { await navigator.clipboard.writeText("088989621608"); beritahu("Nomor WA disalin"); }
+  catch { beritahu("Nomor WA: 088989621608"); }
+};
+
+/* ===== Baju utama yang bisa diputar ===== */
+let utama = PRODUK[0], sudut = 0, tujuan = null, dorong = 0, tahan = false, xLama = 0, diam = 0;
+const imgUtama = $("#utamaImg");
+
+function pilihUtama(p) {
+  utama = p; sudut = 0; tujuan = null; dorong = 0;
+  imgUtama.dataset.nama = "";
+  imgUtama.alt = p.nama;
+  $("#namaUtama").textContent = p.nama;
+  $("#belakang").disabled = $("#putar").disabled = !p.belakang;
+  $$("#pilihan button").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === p.id));
+}
+PRODUK.forEach(p => {
+  const b = document.createElement("button");
+  b.className = "chip"; b.dataset.id = p.id; b.textContent = p.nama;
+  b.onclick = () => pilihUtama(p);
+  $("#pilihan").append(b);
+});
+pilihUtama(utama);
+
+function gambar(waktu) {
+  if (tujuan !== null) {
+    sudut += (tujuan - sudut) * (tenang ? 1 : .1);
+    if (Math.abs(tujuan - sudut) < .5) { sudut = tujuan; tujuan = null; diam = waktu + 3000; }
+  } else if (!tahan) {
+    sudut += dorong; dorong *= .92;
+    if (!tenang && waktu > diam) sudut += utama.belakang ? .5 : (Math.sin(waktu / 1100) * 25 - sudut) * .04;
+  }
+  if (!utama.belakang) sudut = Math.max(-50, Math.min(50, sudut));
+  const d = ((sudut % 360) + 360) % 360;
+  const sisiBelakang = Boolean(utama.belakang) && d > 90 && d < 270;
+  const foto = sisiBelakang ? utama.belakang : utama.depan;
+  if (imgUtama.dataset.nama !== foto) pasang(imgUtama, foto);
+  imgUtama.style.transform = `perspective(900px) rotateY(${sisiBelakang ? d - 180 : d > 180 ? d - 360 : d}deg)`;
+  requestAnimationFrame(gambar);
+}
+requestAnimationFrame(gambar);
+
+const panggung = $("#panggung");
+panggung.onpointerdown = e => { tahan = true; xLama = e.clientX; dorong = 0; tujuan = null; panggung.setPointerCapture(e.pointerId); };
+panggung.onpointermove = e => { if (!tahan) return; dorong = (e.clientX - xLama) * .6; sudut += dorong; xLama = e.clientX; };
+panggung.onpointerup = panggung.onpointercancel = () => { tahan = false; diam = performance.now() + 2000; };
+const hadap = s => tujuan = Math.round((sudut - s) / 360) * 360 + s;
+$("#depan").onclick = () => hadap(0);
+$("#belakang").onclick = () => hadap(180);
+$("#putar").onclick = () => tujuan = sudut + 360;
+$("#acak").onclick = () => {
+  const lain = PRODUK.filter(p => p !== utama);
+  if (lain.length) pilihUtama(lain[Math.floor(Math.random() * lain.length)]);
+};
+$("#pesanIni").onclick = () => {
+  $("#cari").value = ""; saringan = "semua"; saring();
+  const kartu = $(`.kartu[data-id="${utama.id}"]`);
+  kartu.scrollIntoView({ block: "center" });
+  kartu.classList.add("sorot");
+  setTimeout(() => kartu.classList.remove("sorot"), 1800);
+};
+
+const isiJalan = PRODUK.map(p => p.nama).concat("Pesan lewat WhatsApp").join(" ✦ ") + " ✦ ";
+$("#teksJalan").textContent = isiJalan.repeat(6);
+
+/* ===== Koleksi ===== */
+let suka = ambil("bima-suka"), saringan = "semua";
+
+PRODUK.forEach(p => {
+  const k = document.createElement("article");
+  k.className = "kartu"; k.dataset.id = p.id;
+  k.innerHTML = `
+    <button class="suka" aria-label="Favoritkan ${p.nama}" aria-pressed="${suka.includes(p.id)}">♥</button>
+    <button class="foto" aria-label="Perbesar ${p.nama}"><span><img alt="${p.nama}"></span></button>
+    <h3>${p.nama}</h3>
+    <p>${p.info}</p>
+    <p class="harga">${teksHarga(p)}</p>
+    ${p.belakang ? `<div class="baris"><button class="chip" data-sisi="depan" aria-pressed="true">Depan</button><button class="chip" data-sisi="belakang" aria-pressed="false">Belakang</button></div>` : ""}
+    <div class="baris pilih-ukuran">${p.ukuran.map(u => `<button class="chip" data-ukuran="${u}" aria-pressed="false">${u}</button>`).join("")}</div>
+    <div class="jumlah"><button data-ubah="-1" aria-label="Kurangi jumlah">−</button><strong>1</strong><button data-ubah="1" aria-label="Tambah jumlah">+</button></div>
+    <button class="btn utama tambah">Tambah ke keranjang</button>
+    <button class="btn langsung">Pesan langsung</button>`;
+  $("#grid").append(k);
+
+  let ukuran = null, jumlah = 1, sisi = "depan";
+  const img = $("img", k);
+  pasang(img, p.depan);
+
+  const wajibUkuran = () => {
+    if (ukuran) return true;
+    const baris = $(".pilih-ukuran", k);
+    baris.classList.remove("goyang"); void baris.offsetWidth; baris.classList.add("goyang");
+    beritahu("Pilih ukuran dulu");
+    return false;
+  };
+  $$("[data-ukuran]", k).forEach(b => b.onclick = () => {
+    ukuran = b.dataset.ukuran;
+    $$("[data-ukuran]", k).forEach(x => x.setAttribute("aria-pressed", x === b));
+  });
+  $$("[data-sisi]", k).forEach(b => b.onclick = () => {
+    if (sisi === b.dataset.sisi) return;
+    sisi = b.dataset.sisi;
+    $$("[data-sisi]", k).forEach(x => x.setAttribute("aria-pressed", x === b));
+    pasang(img, p[sisi]);
+    if (!tenang) img.animate([{ transform: "rotateY(90deg)" }, { transform: "rotateY(0deg)" }], 400);
+  });
+  $$("[data-ubah]", k).forEach(b => b.onclick = () => {
+    jumlah = Math.max(1, Math.min(99, jumlah + Number(b.dataset.ubah)));
+    $(".jumlah strong", k).textContent = jumlah;
+  });
+  $(".tambah", k).onclick = e => {
+    if (!wajibUkuran()) return;
+    const ada = isi.find(i => i.id === p.id && i.ukuran === ukuran);
+    if (ada) ada.jumlah = Math.min(99, ada.jumlah + jumlah);
+    else isi.push({ id: p.id, ukuran, jumlah });
+    tampilKeranjang();
+    percik(e.currentTarget);
+    beritahu(`${p.nama} ukuran ${ukuran} masuk keranjang`);
+  };
+  $(".langsung", k).onclick = () => {
+    if (!wajibUkuran()) return;
+    bukaWA(`Halo Bima, saya mau pesan:\n${p.nama}, ukuran ${ukuran}, jumlah ${jumlah}\n${teksHarga(p)}`);
+  };
+  $(".suka", k).onclick = e => {
+    const aktif = !suka.includes(p.id);
+    suka = aktif ? [...suka, p.id] : suka.filter(id => id !== p.id);
+    e.currentTarget.setAttribute("aria-pressed", aktif);
+    simpan("bima-suka", suka);
+    if (aktif) percik(e.currentTarget);
+    saring();
+  };
+  $(".foto", k).onclick = () => bukaFoto(p, sisi);
+});
+
+function saring() {
+  const kata = $("#cari").value.trim().toLowerCase();
+  let tampil = 0;
+  $$(".kartu").forEach(k => {
+    const p = cariProduk(k.dataset.id);
+    const cocok = p.nama.toLowerCase().includes(kata) &&
+      (saringan === "semua" || (saringan === "suka" ? suka.includes(p.id) : p.warna === saringan));
+    k.hidden = !cocok;
+    if (cocok) tampil++;
+  });
+  $("#kosong").hidden = tampil > 0;
+  $$("[data-saring]").forEach(b => b.setAttribute("aria-pressed", b.dataset.saring === saringan));
+}
+$("#cari").oninput = saring;
+$$("[data-saring]").forEach(b => b.onclick = () => { saringan = b.dataset.saring; saring(); });
+
+/* ===== Keranjang ===== */
+let isi = ambil("bima-keranjang").filter(i => cariProduk(i.id) && i.jumlah > 0);
+
+function teksTotal() {
+  if (isi.some(i => cariProduk(i.id).harga == null)) return "dikonfirmasi admin";
+  return rupiah(isi.reduce((t, i) => t + cariProduk(i.id).harga * i.jumlah, 0));
+}
+function tampilKeranjang() {
+  $("#daftar").innerHTML = "";
+  isi.forEach((i, n) => {
+    const p = cariProduk(i.id), el = document.createElement("div");
+    el.className = "item";
+    el.innerHTML = `<img alt=""><div><strong>${p.nama}</strong><br><small>Ukuran ${i.ukuran}</small></div>
+      <div class="jumlah"><button data-ubah="-1" aria-label="Kurangi">−</button><strong>${i.jumlah}</strong><button data-ubah="1" aria-label="Tambah">+</button></div>`;
+    pasang($("img", el), p.depan);
+    $$("button", el).forEach(b => b.onclick = () => {
+      i.jumlah = Math.min(99, i.jumlah + Number(b.dataset.ubah));
+      if (i.jumlah < 1) isi.splice(n, 1);
+      tampilKeranjang();
+    });
+    $("#daftar").append(el);
+  });
+  $("#hitung").textContent = isi.reduce((t, i) => t + i.jumlah, 0);
+  $("#total").textContent = teksTotal();
+  $("#hampa").hidden = isi.length > 0;
+  $("#formPesan").hidden = isi.length === 0;
+  simpan("bima-keranjang", isi);
+}
+tampilKeranjang();
+
+$("#buka").onclick = () => $("#keranjang").showModal();
+$$("[data-tutup]").forEach(b => b.onclick = () => b.closest("dialog").close());
+$("#formPesan").onsubmit = e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target));
+  const barang = isi.map((i, n) => `${n + 1}. ${cariProduk(i.id).nama}, ukuran ${i.ukuran}, jumlah ${i.jumlah}`);
+  bukaWA([
+    "Halo Bima, saya mau pesan:", ...barang, "",
+    `Total: ${teksTotal()} (belum termasuk ongkir)`,
+    `Nama: ${f.nama}`, `Nomor HP: ${f.hp}`, `Alamat: ${f.alamat}`,
+    `Catatan: ${f.catatan || "-"}`
+  ].join("\n"));
+};
+$("#formUkuran").onsubmit = e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target));
+  bukaWA(`Halo Bima, tolong sarankan ukuran kaos.\nTinggi: ${f.tinggi} cm\nBerat: ${f.berat} kg`);
+};
+
+/* ===== Foto besar ===== */
+const area = $("#area"), imgBesar = $("#imgBesar");
+let produkBesar, sisiBesar;
+function kecilkan() { area.classList.remove("dekat"); imgBesar.style.transform = ""; }
+function bukaFoto(p, sisi) {
+  produkBesar = p; sisiBesar = sisi; kecilkan();
+  pasang(imgBesar, p[sisi]);
+  imgBesar.alt = p.nama;
+  $("#judulBesar").textContent = p.nama;
+  $("#balikBesar").hidden = !p.belakang;
+  $("#besar").showModal();
+}
+$("#balikBesar").onclick = () => {
+  sisiBesar = sisiBesar === "depan" ? "belakang" : "depan";
+  kecilkan();
+  pasang(imgBesar, produkBesar[sisiBesar]);
+};
+function arahkan(e) {
+  const r = area.getBoundingClientRect();
+  imgBesar.style.transformOrigin = `${(e.clientX - r.left) / r.width * 100}% ${(e.clientY - r.top) / r.height * 100}%`;
+}
+area.onclick = e => {
+  arahkan(e);
+  area.classList.toggle("dekat");
+  imgBesar.style.transform = area.classList.contains("dekat") ? "scale(2.5)" : "";
+};
+area.onpointermove = e => { if (area.classList.contains("dekat")) arahkan(e); };
+
+/* ===== Percikan dan tombol ke atas ===== */
+function percik(el) {
+  if (tenang) return;
+  const r = el.getBoundingClientRect();
+  for (let n = 0; n < 16; n++) {
+    const t = document.createElement("i"), a = n / 16 * 6.283;
+    t.className = "percik";
+    t.style.left = r.left + r.width / 2 + "px";
+    t.style.top = r.top + r.height / 2 + "px";
+    document.body.append(t);
+    t.animate([{ opacity: 1 }, { transform: `translate(${Math.cos(a) * 90}px,${Math.sin(a) * 90}px) scale(0)`, opacity: 0 }], 700)
+      .onfinish = () => t.remove();
+  }
+}
+addEventListener("scroll", () => $("#keAtas").hidden = scrollY < 500, { passive: true });
+$("#keAtas").onclick = () => scrollTo({ top: 0, behavior: tenang ? "auto" : "smooth" });
+</script>
+<!-- ===== BAJU 3D ===== -->
+<style>
+.btn,.chip{transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s,background-color .5s,border-color .5s,color .5s}
+.gantung{animation:ayun 9s ease-in-out infinite}
+@keyframes ayun{0%,100%{rotate:-1deg}50%{rotate:1deg}}
+.foto span{animation:apung 7s ease-in-out infinite}
+@keyframes apung{0%,100%{transform:translateY(4px) rotate(-.7deg)}50%{transform:translateY(-8px) rotate(.7deg)}}
+.foto img{transition:scale .9s cubic-bezier(.22,1,.36,1)}
+.kartu{transition:box-shadow .7s,border-color .7s}
+.jalan div{animation-duration:40s}
+.utama{animation-duration:6s}
+#besar[open]{animation:lembut .5s cubic-bezier(.22,1,.36,1)}
+@keyframes lembut{from{opacity:0;transform:scale(.95)}}
+#keranjang[open]{animation:masuk .6s cubic-bezier(.22,1,.36,1)}
+#pesan{transition:opacity .6s}
+@media(prefers-reduced-motion:reduce){.gantung,.foto span,#besar[open],#keranjang[open]{animation:none}}
+</style>
+<script>
+(() => {
+  const kanvas = document.createElement("canvas");
+  const gl = kanvas.getContext("webgl", { premultipliedAlpha: false });
+  if (!gl) return; // HP tanpa WebGL tetap memakai foto biasa
+  kanvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:none;filter:drop-shadow(0 14px 24px #7c3aed88)";
+  imgUtama.parentNode.append(kanvas);
+
+  const vs = `
+    attribute vec2 p; attribute vec3 t;
+    uniform float sudut, miring, waktu, lentur;
+    uniform mediump float sisi;
+    varying vec2 uv; varying vec3 n;
+    vec3 putar(vec3 v, float arah) {
+      float c = cos(arah), s = sin(arah), a = cos(miring), b = sin(miring);
+      v = vec3(v.x * c + v.z * s, v.y, v.z * c - v.x * s);
+      return vec3(v.x, v.y * a - v.z * b, v.y * b + v.z * a);
+    }
+    void main() {
+      uv = vec2(p.x * .5 + .5, .5 - p.y * .5);
+      float bebas = clamp((.8 - p.y) / 1.6, 0., 1.);   // makin ke bawah makin lentur
+      float ujung = p.x * p.x;                         // ujung lengan ikut bergerak
+      float g1 = p.y * 3.2 + p.x * 2. + waktu * 1.3, g2 = p.x * 5. - waktu * 1.7 + p.y * 2.;
+      float a1 = .055 * bebas, a2 = .016 * (bebas + ujung);
+      float kibar = sin(g1) * a1 + sin(g2) * a2;
+      float kx = cos(g1) * 2. * a1 + cos(g2) * 5. * a2, ky = cos(g1) * 3.2 * a1 + cos(g2) * 2. * a2;
+      float geserX = sin(waktu * .9 + p.y * 1.5) * .018 * bebas;
+      float geserY = sin(waktu * 1.2 + p.x * 2.5) * .014 * ujung;
+      float arah = sudut - lentur * bebas * bebas;     // bagian bawah menyusul saat diputar
+      vec3 v = putar(vec3(p.x + geserX, p.y + geserY, (t.x + .003) * sisi + kibar), arah);
+      n = putar(normalize(vec3(-t.y - sisi * kx * .6, -t.z - sisi * ky * .6, sisi)), arah);
+      gl_Position = vec4(v.xy * .98, -v.z * .3, 1. - v.z / 4.);
+    }`;
+  const fs = `
+    precision mediump float;
+    uniform sampler2D depan, belakang;
+    uniform mediump float sisi;
+    uniform float adaBelakang; uniform vec3 dasar;
+    varying vec2 uv; varying vec3 n;
+    void main() {
+      vec4 f = texture2D(depan, uv);
+      if (f.a < .5) discard;
+      vec3 warna = f.rgb;
+      if (sisi < 0.) {
+        vec4 b = texture2D(belakang, vec2(1. - uv.x, uv.y));
+        warna = mix(dasar, b.rgb, b.a * adaBelakang);
+      }
+      vec3 N = normalize(n), L = normalize(vec3(-.5, .6, .8));
+      float terang = .84 + .24 * max(dot(N, L), 0.);
+      float kilap = pow(max(dot(N, normalize(L + vec3(0, 0, 1))), 0.), 14.);
+      float tepi = pow(1. - clamp(abs(N.z), 0., 1.), 2.);
+      float serat = fract(sin(dot(floor(uv * 520.), vec2(12.9, 78.2))) * 43758.5) - .5;
+      warna = warna * terang + vec3(.08, .07, .11) * kilap + vec3(.3, .15, .6) * tepi + serat * .012;
+      gl_FragColor = vec4(warna, 1.);
+    }`;
+
+  const program = gl.createProgram();
+  for (const [jenis, kode] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+    const s = gl.createShader(jenis);
+    gl.shaderSource(s, kode);
+    gl.compileShader(s);
+    gl.attachShader(program, s);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return kanvas.remove();
+  gl.useProgram(program);
+  gl.enable(gl.DEPTH_TEST);
+
+  const U = {};
+  ["sudut", "lentur", "miring", "sisi", "waktu", "depan", "belakang", "adaBelakang", "dasar"]
+    .forEach(k => U[k] = gl.getUniformLocation(program, k));
+  gl.uniform1i(U.depan, 0);
+  gl.uniform1i(U.belakang, 1);
+  const aP = gl.getAttribLocation(program, "p"), aT = gl.getAttribLocation(program, "t");
+  gl.enableVertexAttribArray(aP);
+  gl.enableVertexAttribArray(aT);
+
+  // jaring segitiga
+  const G = 180, indeks = [];
+  for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) {
+    const a = y * (G + 1) + x, b = a + G + 1;
+    indeks.push(a, b, a + 1, a + 1, b, b + 1);
+  }
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indeks), gl.STATIC_DRAW);
+
+  const muat = nama => new Promise((ok, gagal) => {
+    const img = new Image();
+    let cadangan = false;
+    img.onload = () => ok(img);
+    img.onerror = () => {
+      if (cadangan) return gagal();
+      cadangan = true; img.src = "images/" + nama;
+    };
+    img.src = alamatFoto[nama] || nama;
+  });
+  const kanvasKecil = (img, ukuran) => {
+    const c = document.createElement("canvas");
+    c.width = c.height = ukuran;
+    c.getContext("2d").drawImage(img, 0, 0, ukuran, ukuran);
+    return c;
+  };
+  const tekstur = img => {
+    const t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, kanvasKecil(img, 1024));
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    return t;
+  };
+
+  // bentuk bervolume dihitung dari siluet foto
+  function bentuk(img) {
+    const N = G + 1;
+    const piksel = kanvasKecil(img, N).getContext("2d").getImageData(0, 0, N, N).data;
+    const jarak = new Float32Array(N * N);
+    for (let i = 0; i < N * N; i++) jarak[i] = piksel[i * 4 + 3] > 127 ? 999 : 0;
+    const cek = (i, x, y, d) => {
+      const v = x < 0 || y < 0 || x >= N || y >= N ? 0 : jarak[y * N + x];
+      if (v + d < jarak[i]) jarak[i] = v + d;
+    };
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const i = y * N + x;
+      cek(i, x - 1, y, 1); cek(i, x, y - 1, 1); cek(i, x - 1, y - 1, 1.41); cek(i, x + 1, y - 1, 1.41);
+    }
+    for (let y = N - 1; y >= 0; y--) for (let x = N - 1; x >= 0; x--) {
+      const i = y * N + x;
+      cek(i, x + 1, y, 1); cek(i, x, y + 1, 1); cek(i, x + 1, y + 1, 1.41); cek(i, x - 1, y + 1, 1.41);
+    }
+    let tinggi = new Float32Array(N * N);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const i = y * N + x, r = Math.min(Math.max(jarak[i] - 1.5, 0) / 36, 1);
+      const gembung = Math.sqrt(r * (2 - r));
+      const lipatan = Math.sin(x * .09 + Math.sin(y * .04) * 3) * .01 * (y / N);
+      tinggi[i] = gembung * (.11 + lipatan);
+    }
+    for (let ulang = 0; ulang < 8; ulang++) { // haluskan permukaan
+      const h = tinggi.slice();
+      for (let y = 1; y < G; y++) for (let x = 1; x < G; x++) {
+        const i = y * N + x;
+        if (jarak[i] > 2.5) h[i] = (tinggi[i] * 4 + tinggi[i - 1] + tinggi[i + 1] + tinggi[i - N] + tinggi[i + N]) / 8;
+      }
+      tinggi = h;
+    }
+    const data = [], ambilT = (x, y) => tinggi[Math.max(0, Math.min(G, y)) * N + Math.max(0, Math.min(G, x))];
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const langkah = 4 / G;
+      data.push(x / G * 2 - 1, 1 - y / G * 2, ambilT(x, y),
+        (ambilT(x + 1, y) - ambilT(x - 1, y)) / langkah, (ambilT(x, y - 1) - ambilT(x, y + 1)) / langkah);
+    }
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+    return buffer;
+  }
+
+  const simpanan = {};
+  async function siapkan(p) {
+    simpanan[p.id] = "proses";
+    try {
+      const d = await muat(p.depan);
+      const b = p.belakang ? await muat(p.belakang) : null;
+      // warna kain diambil dari bagian bawah baju
+      const c = kanvasKecil(d, 100).getContext("2d").getImageData(50, 78, 1, 1).data;
+      const dasar = p.warna === "putih" ? [.94, .94, .95] : [c[0] / 255, c[1] / 255, c[2] / 255];
+      simpanan[p.id] = { buffer: bentuk(d), depan: tekstur(d), belakang: tekstur(b || d), ada: b ? 1 : 0, dasar };
+    } catch {
+      simpanan[p.id] = "gagal"; // misalnya file dibuka langsung dari HP, bukan dari GitHub Pages
+    }
+  }
+
+  let miring = 0, arahMiring = 0, terlihat = true;
+  let halus = 0, laju = 0, lentur = 0, lajuLentur = 0, terakhir = 0, waktuLama = 0, sisa = 0, produkLama = null;
+  panggung.addEventListener("pointermove", e => {
+    const r = panggung.getBoundingClientRect();
+    arahMiring = ((e.clientY - r.top) / r.height - .5) * .35;
+  });
+  panggung.addEventListener("pointerleave", () => arahMiring = 0);
+  new IntersectionObserver(e => terlihat = e[0].isIntersecting).observe(panggung);
+  kanvas.addEventListener("webglcontextlost", () => {
+    kanvas.remove(); imgUtama.style.visibility = "";
+    terlihat = false;
+  });
+
+  function render(waktu) {
+    requestAnimationFrame(render);
+    if (!terlihat) return;
+    const m = simpanan[utama.id];
+    if (!m) siapkan(utama);
+    const siap = typeof m === "object";
+    kanvas.style.display = siap ? "block" : "none";
+    imgUtama.style.visibility = siap ? "hidden" : "";
+    if (!siap) return;
+    const ukuran = Math.min(1200, Math.round(kanvas.clientWidth * Math.max(devicePixelRatio, 1.5)));
+    if (kanvas.width !== ukuran) kanvas.width = kanvas.height = ukuran;
+    // saat diam, baju hanya berayun pelan (bukan berputar terus)
+    diam = Infinity;
+    if (produkLama !== utama) { produkLama = utama; halus = sudut; laju = lentur = lajuLentur = 0; terakhir = waktu; }
+    if (tahan || tujuan !== null || Math.abs(dorong) > .3) terakhir = waktu;
+    else if (!tenang && waktu - terakhir > 2000) {
+      const hadapan = utama.belakang ? Math.round(sudut / 180) * 180 : 0;
+      sudut += (hadapan + Math.sin((waktu - terakhir - 2000) / 2300) * 28 - sudut) * .02;
+    }
+    // gerak pegas supaya putaran dan kain terasa lembut
+    sisa = Math.min(sisa + waktu - waktuLama, 100); waktuLama = waktu;
+    for (; sisa >= 16; sisa -= 16) {
+      laju = (laju + (sudut - halus) * .035) * .76;
+      halus += laju;
+      const sasaran = tenang ? 0 : Math.max(-.6, Math.min(.6, laju * .12));
+      lajuLentur = (lajuLentur + (sasaran - lentur) * .025) * .9;
+      lentur += lajuLentur;
+      miring += (arahMiring - miring) * .05;
+    }
+    gl.viewport(0, 0, kanvas.width, kanvas.height);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.bindBuffer(gl.ARRAY_BUFFER, m.buffer);
+    gl.vertexAttribPointer(aP, 2, gl.FLOAT, false, 20, 0);
+    gl.vertexAttribPointer(aT, 3, gl.FLOAT, false, 20, 8);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, m.belakang);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, m.depan);
+    gl.uniform1f(U.sudut, halus * Math.PI / 180);
+    gl.uniform1f(U.lentur, lentur);
+    gl.uniform1f(U.miring, miring);
+    gl.uniform1f(U.waktu, tenang ? 0 : waktu / 1000);
+    gl.uniform1f(U.adaBelakang, m.ada);
+    gl.uniform3fv(U.dasar, m.dasar);
+    for (const sisi of [1, -1]) {
+      gl.uniform1f(U.sisi, sisi);
+      gl.drawElements(gl.TRIANGLES, indeks.length, gl.UNSIGNED_SHORT, 0);
+    }
+  }
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>
