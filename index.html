@@ -30,7 +30,7 @@ nav{display:flex;gap:20px}
 nav a{text-decoration:none;color:var(--redup);transition:color .4s}
 nav a:hover{color:var(--teks)}
 
-/* ===== Liquid Glass Buttons ===== */
+/* ===== Tombol Liquid Glass ===== */
 .btn,.chip,.jumlah button,.suka,.melayang{
   position:relative;
   overflow:hidden;
@@ -111,27 +111,15 @@ nav a:hover{color:var(--teks)}
     inset 0 -1.5px 2px rgba(55,0,5,.6),
     0 0 22px rgba(217,4,22,.55);
 }
-#lampu[aria-pressed=true]{
-  background:linear-gradient(135deg,rgba(255,255,255,.82) 0%,rgba(232,238,250,.58) 55%,rgba(205,215,235,.68) 100%);
-  color:#180406;
-  text-shadow:none;
-  border-color:rgba(255,255,255,.95);
-  box-shadow:
-    inset 0 1.5px 2px #fff,
-    inset 0 -1.5px 2px rgba(140,155,180,.45),
-    0 0 24px rgba(255,255,255,.5);
-}
 
 .baris{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .hero{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:20px;padding-top:36px}
 .panggung{position:relative;width:min(100%,540px,max(340px,calc(100vh - 250px)));aspect-ratio:1;margin:auto;touch-action:pan-y;cursor:grab;user-select:none}
 .panggung:active{cursor:grabbing}
-.panggung::before{content:"";position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle,#e3061877,#7d000b33 45%,transparent 70%);animation:detak 2.4s ease-in-out infinite;transition:background .4s}
-.panggung.studio::before{background:radial-gradient(circle,#ffffff55,#d8e2ff22 48%,transparent 72%)}
+.panggung::before{content:"";position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle,#e3061877,#7d000b33 45%,transparent 70%);animation:detak 2.4s ease-in-out infinite}
 @keyframes detak{12%{transform:scale(1.07)}24%{transform:scale(1)}36%{transform:scale(1.05)}55%{transform:scale(1)}}
 .panggung canvas,.panggung img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}
 .panggung img{filter:drop-shadow(0 0 3px #ff4452)}
-.panggung.studio img{filter:drop-shadow(0 10px 22px #ffffff44)}
 .tengah{justify-content:center;text-align:center;margin-top:10px}
 input{width:100%;background:#0a0304;border:1px solid var(--garis);border-radius:10px;padding:11px 13px}
 #cari{max-width:320px;margin-bottom:12px}
@@ -248,7 +236,6 @@ header .btn{white-space:nowrap}
         <button class="chip" id="putar">Putar</button>
         <button class="chip" id="belakang">Belakang</button>
         <button class="chip" id="jeda" aria-pressed="false">Jeda</button>
-        <button class="chip" id="lampu" aria-pressed="false">Lampu Studio</button>
         <button class="btn utama" id="pesanIni">Pesan kaos ini</button>
       </div>
     </div>
@@ -347,6 +334,7 @@ header .btn{white-space:nowrap}
 
 <script>
 /* ===== EDIT DI SINI ===== */
+const LAGU = "lagu.mp3";
 const WA = "6288989621608";
 // harga: isi angka tanpa titik, contoh 150000. null = tanya admin.
 // status: "ready" (tersedia), "preorder" (pre-order), atau "soldout" (habis).
@@ -365,8 +353,6 @@ const PRODUK = [
     info:"Kaos hitam. Tulisan merah di depan dan lukisan besar di belakang.",
     d3:{ depan:{badan:[180,40,814], cetak:[305,285,695,490]}, belakang:{badan:[180,40,822], cetak:[245,170,765,725]} } }
 ];
-// Lagumu: upload file mp3 ke GitHub dengan nama persis seperti di bawah ini.
-const LAGU = "lagu.mp3";
 /* ===== BATAS EDIT ===== */
 
 const STATUS_INFO = {
@@ -633,7 +619,7 @@ addEventListener("resize", aturHujan);
 aturHujan();
 document.body.classList.toggle("tanpa-efek", !efekAktif);
 
-/* ===== Kaos 3D + Danau Darah Kental 3D + Pantulan Real-Time ===== */
+/* ===== Kaos 3D + Genangan Darah Realistis Bergerak & Pantulan Riak ===== */
 const jepit = (x, a, b) => Math.max(a, Math.min(b, x));
 const lunak = (a, b, x) => { const t = jepit((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const lebur = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * .25; };
@@ -652,7 +638,8 @@ function jarakBadan(x, y, z) {
   const d = q < .3 ? -.15 : (q - 1) * q * Math.sqrt(q) / Math.hypot(u ? un / u / a : 0, v ? vn / v / b : 0);
   const s = Math.max(0, ax - .18);
   const bahu = y - (.805 - .5 * s * s / (s + .08));
-  return Math.max(-lebur(-d, -bahu, .13), -.79 - y);
+  const hemY = -.66 + .032 * x * x;
+  return -lebur(lebur(-d, -bahu, .13), -(hemY - y), .022);
 }
 function jarakLengan(x, y, z) {
   const ax = Math.abs(x), t = jepit(((ax - .44) * .46 + (y - .45) * -.37) / .3485, 0, .86), s = Math.min(t, 1);
@@ -662,13 +649,13 @@ function jarakLengan(x, y, z) {
 function jarakKaos(x, y, z) {
   const ax = Math.abs(x);
   let d = lebur(jarakBadan(x, y, z), jarakLengan(x, y, z), .09);
-  d += .012 * Math.sin(x * 13 + 2.2 * Math.sin(y * 3.3)) * lunak(.35, -.8, y);
+  d += .011 * Math.sin(x * 13 + 2.2 * Math.sin(y * 3.3)) * lunak(.35, -.64, y);
   d += .006 * Math.sin((y - ax * .8) * 27) * Math.exp(-((ax - .45) ** 2 * 20 + (y - .12) ** 2 * 14));
   return d;
 }
 
 function buatJaring() {
-  const h = .021, asal = [-.98, -.84, -.37], nx = 95, ny = 85, nz = 36;
+  const h = .021, asal = [-.98, -.74, -.37], nx = 95, ny = 80, nz = 36;
   const nilai = new Float32Array(nx * ny * nz), simpul = new Int32Array(nx * ny * nz).fill(-1);
   for (let k = 0, o = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++, o++)
     nilai[o] = jarakKaos(asal[0] + i * h, asal[1] + j * h, asal[2] + k * h);
@@ -740,12 +727,12 @@ function buatJaring() {
 }
 
 function buatJaringDanau() {
-  const nx = 44, nz = 44, data = [], indeks = [];
+  const nx = 48, nz = 48, data = [], indeks = [];
   for (let j = 0; j <= nz; j++) {
     const tz = (j / nz) * 2 - 1;
     for (let i = 0; i <= nx; i++) {
       const tx = (i / nx) * 2 - 1;
-      data.push(tx * 1.06, -.74, tz * .78, 0, 1, 0, tx, tz, 1);
+      data.push(tx * 1.08, -.78, tz * .8, 0, 1, 0, tx, tz, 1);
     }
   }
   for (let j = 0; j < nz; j++) {
@@ -762,22 +749,22 @@ function buatKaos3D() {
   const gl = kanvas.getContext("webgl", { premultipliedAlpha: true });
   if (!gl) return null;
 
-  const vs = `
+  const prec = "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n";
+  const vs = prec + `
     attribute vec3 p, nor, info;
-    uniform mediump float sudut, miring, waktu, puntir, goyang, mode;
-    uniform mediump vec2 angkat;
+    uniform float sudut, miring, waktu, puntir, goyang, mode;
+    uniform vec2 angkat;
     varying vec3 vP, vN, vI, vW;
     vec3 putarY(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(v.x * c + v.z * s, v.y, v.z * c - v.x * s); }
     vec3 putarZ(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(v.x * c - v.y * s, v.x * s + v.y * c, v.z); }
     void main() {
-      float Y_KOLAM = -.74;
-      float geserY = .12;
-      if (mode > .5 && mode < 1.5 || mode > 2.5) {
+      float Y_KOLAM = -.78;
+      float geserY = .15;
+      if ((mode > .5 && mode < 1.5) || mode > 2.5) {
         vec3 q = p;
-        float tilt = miring + .22;
+        float tilt = miring + .24;
         float c = cos(tilt), s = sin(tilt);
         vec3 v = vec3(q.x, q.y * c - q.z * s, q.y * s + q.z * c);
-        v.y += sin(waktu * .9) * .004;
         vP = p; vN = nor; vI = info; vW = q;
         gl_Position = vec4(v.x, v.y + geserY, -v.z * .3, 1. - v.z / 4.5);
         return;
@@ -792,23 +779,24 @@ function buatKaos3D() {
         q.z += sin(waktu * 2.1 + w * 4. + sisi * 2.) * .024 * w * w;
         q.y += sin(waktu * 2.7 + p.z * 9. + sisi) * .01 * w * w;
       }
-      float f = smoothstep(.55, -.7, p.y), badan = 1. - w;
-      float t = -puntir * f * 1.3 * badan;
+      float f = smoothstep(.55, -.66, p.y), badan = 1. - w;
+      float t = -puntir * f * 1.25 * badan;
       q = putarY(q, t); n = putarY(n, t);
       q.x += goyang * f * f + sin(waktu * 1.1 + p.y * 3.) * .012 * f;
-      q.z += sin(waktu * 1.6 + p.y * 4.5 + p.x * 3.5) * .024 * f * badan;
-      q.y += sin(waktu * 1.3 + p.x * 5.) * .012 * f * f;
+      q.z += sin(waktu * 1.6 + p.y * 4.5 + p.x * 3.5) * .022 * f * badan;
+      q.y += sin(waktu * 1.3 + p.x * 5.) * .01 * f * f;
       vec3 v = putarY(q, sudut);
-      v.y += sin(waktu * .9) * .02;
+      v.y += sin(waktu * .95) * .018;
 
       if (mode > 1.5 && mode < 2.5) {
-        // Mode pantulan cermin di permukaan darah
         v.y = 2. * Y_KOLAM - v.y;
         float dist = max(0., Y_KOLAM - v.y);
-        v.x += sin(v.y * 22. + waktu * 2.6 + v.z * 8.) * .018 * clamp(dist * 1.8, 0., 1.);
-        v.z += cos(v.x * 18. - waktu * 2.1) * .015 * clamp(dist * 1.8, 0., 1.);
+        float riakX = sin(v.y * 24. + waktu * 3.1 + v.z * 9.) * .022 + cos(v.z * 19. - waktu * 2.3) * .012;
+        float riakZ = cos(v.x * 20. - waktu * 2.7 + v.y * 12.) * .018;
+        v.x += riakX * clamp(dist * 1.6, .15, 1.);
+        v.z += riakZ * clamp(dist * 1.6, .15, 1.);
         vW = v;
-        float tilt = miring + .22;
+        float tilt = miring + .24;
         float c = cos(tilt), s = sin(tilt);
         vec3 vt = vec3(v.x, v.y * c - v.z * s, v.y * s + v.z * c);
         vP = p; vN = n; vI = info;
@@ -822,45 +810,53 @@ function buatKaos3D() {
       vP = p; vN = n; vI = info;
       gl_Position = vec4(v.x, v.y + geserY, -v.z * .3, 1. - v.z / 4.5);
     }`;
-  const fs = `
-    precision mediump float;
-    uniform mediump float sudut, miring, waktu, puntir, mode, studio;
+  const fs = prec + `
+    uniform float sudut, miring, waktu, puntir, mode;
     uniform sampler2D depan, belakang;
     uniform vec3 dasar;
     varying vec3 vP, vN, vI, vW;
     vec3 g = vec3(0.);
     void lipat(float fase, vec3 arah, float kuat) { g += cos(fase) * arah * kuat; }
     float garis(float d) { return 1. - smoothstep(.001, .0045, abs(d)); }
+    float lebur2(float a, float b, float k) { float h = max(k - abs(a - b), 0.) / k; return min(a, b) - h * h * k * .25; }
 
     float danauSDF(vec2 q) {
       float a = atan(q.y, q.x);
       float r = length(q);
-      float batas = .72
-        + .095 * sin(a * 3. + .6)
-        + .062 * sin(a * 5. - 1.2 + sin(waktu * .25) * .3)
-        + .042 * cos(a * 7. + 2.1)
-        + .025 * sin(a * 11. - waktu * .35);
+      float batas = .71
+        + .088 * sin(a * 3. + .6 + sin(waktu * .55) * .28)
+        + .062 * sin(a * 5. - 1.2 + cos(waktu * .45) * .32)
+        + .042 * cos(a * 7. + 2.1 - waktu * .32)
+        + .025 * sin(a * 11. - waktu * .65);
       float d = r - batas;
-      d = min(d, length(q - vec2(-.76, .26)) - .11);
-      d = min(d, length(q - vec2(.79, .21)) - .095);
-      d = min(d, length(q - vec2(.5, .64)) - .08);
-      d = min(d, length(q - vec2(-.46, .66)) - .075);
+      vec2 p1 = vec2(-.75 + sin(waktu * .6) * .025, .25 + cos(waktu * .5) * .02);
+      vec2 p2 = vec2(.78 + cos(waktu * .55) * .025, .20 + sin(waktu * .6) * .02);
+      vec2 p3 = vec2(.50 + sin(waktu * .45) * .018, .63 + cos(waktu * .52) * .018);
+      vec2 p4 = vec2(-.46 + cos(waktu * .5) * .018, .65 + sin(waktu * .46) * .018);
+      d = lebur2(d, length(q - p1) - (.105 + .014 * sin(waktu * 1.1)), .095);
+      d = lebur2(d, length(q - p2) - (.095 + .013 * cos(waktu * 1.05 + 1.)), .085);
+      d = lebur2(d, length(q - p3) - (.078 + .01 * sin(waktu * .95 + 2.)), .075);
+      d = lebur2(d, length(q - p4) - (.074 + .01 * cos(waktu * .9 + 3.)), .075);
       return d;
     }
     float tinggiDanau(vec2 q) {
       float d = danauSDF(q);
-      float tepi = clamp(-d / .16, 0., 1.);
-      float kubah = sqrt(max(0., tepi * (2. - tepi))) * .09;
+      float tepi = clamp(-d / .15, 0., 1.);
+      float kubah = sqrt(max(0., tepi * (2. - tepi))) * .095;
+      float faseTetes = fract(waktu * .32);
+      float rTetes = faseTetes * 1.15;
+      float rt = length(q - vec2(.03, .05));
+      float gelombangTetes = sin((rt - rTetes) * 34.) * exp(-abs(rt - rTetes) * 14.) * (1. - faseTetes) * .015 * tepi;
       float r = length(q);
-      float riak = sin(r * 22. - waktu * 2.1) * .0055 * exp(-r * 1.35)
-                 + sin(q.x * 9. + q.y * 7. - waktu * 1.1) * .0045 * tepi
-                 + cos(q.x * 14. - q.y * 11. + waktu * .8) * .003 * tepi;
-      return kubah + riak;
+      float riak = sin(r * 20. - waktu * 2.6) * .0055 * exp(-r * 1.2)
+                 + sin(q.x * 8.5 + q.y * 6.5 - waktu * 1.45) * .005 * tepi
+                 + cos(q.x * 13. - q.y * 10.5 + waktu * 1.15) * .0038 * tepi;
+      return kubah + riak + gelombangTetes;
     }
 
     void main() {
-      float Y_KOLAM = -.74;
-      // Mode 1: Dasar danau darah kental 3D
+      float Y_KOLAM = -.78;
+      // Mode 1: Dasar cairan darah kental realistis
       if (mode > .5 && mode < 1.5) {
         vec2 q = vI.xy;
         float d = danauSDF(q);
@@ -869,24 +865,26 @@ function buatKaos3D() {
         float e = .012;
         float h = tinggiDanau(q);
         vec3 n = normalize(vec3((h - tinggiDanau(q + vec2(e, 0.))) / e, 1., (h - tinggiDanau(q + vec2(0., e))) / e));
-        float tilt = miring + .22;
+        float tilt = miring + .24;
         float c = cos(tilt), s = sin(tilt);
         vec3 N = normalize(vec3(n.x, n.y * c - n.z * s, n.y * s + n.z * c));
-        vec3 L = normalize(vec3(-.55, .65, .52));
-        float tebal = clamp(-d / .22, 0., 1.);
-        float arus = .5 + .5 * sin(q.x * 6. - q.y * 5. + waktu * .6);
-        vec3 warna = mix(vec3(.48, .006, .018), vec3(.12, .0, .004), tebal * .75 + arus * .25);
-        float bayangan = 1. - .52 * exp(-dot(q * vec2(1.05, 1.35), q * vec2(1.05, 1.35)) * 2.6);
+        vec3 L = normalize(vec3(-.52, .68, .52));
+        float tebal = clamp(-d / .24, 0., 1.);
+        float arus = .5 + .5 * sin(q.x * 6.5 - q.y * 5.2 + waktu * .95 + sin(q.y * 4. - waktu * .6) * 1.2);
+        vec3 merahTepi = vec3(.62, .012, .028);
+        vec3 merahPekat = vec3(.11, .0, .004);
+        vec3 warna = mix(merahTepi, merahPekat, tebal * .78 + arus * .22);
+        float bayangan = 1. - .55 * exp(-dot(q * vec2(1.05, 1.35), q * vec2(1.05, 1.35)) * 2.6);
         warna *= bayangan;
         float sinar = max(dot(N, L), 0.);
-        warna *= mix(.5, .7, studio) + .62 * sinar;
-        vec3 tepiDanau = mix(vec3(.78, .03, .07), vec3(.95, .82, .85), studio);
-        warna += tepiDanau * pow(1. - clamp(abs(N.z), 0., 1.), 2.4) * .42;
+        warna *= .52 + .65 * sinar;
+        float fresnel = pow(1. - clamp(abs(N.z), 0., 1.), 2.3);
+        warna += vec3(.86, .035, .075) * fresnel * .48;
         gl_FragColor = vec4(warna * alpha, alpha);
         return;
       }
 
-      // Mode 3: Kilau basah di atas pantulan darah
+      // Mode 3: Kilau basah & pantulan cahaya di atas riak darah
       if (mode > 2.5) {
         vec2 q = vI.xy;
         float d = danauSDF(q);
@@ -895,13 +893,16 @@ function buatKaos3D() {
         float e = .012;
         float h = tinggiDanau(q);
         vec3 n = normalize(vec3((h - tinggiDanau(q + vec2(e, 0.))) / e, 1., (h - tinggiDanau(q + vec2(0., e))) / e));
-        float tilt = miring + .22;
+        float tilt = miring + .24;
         float c = cos(tilt), s = sin(tilt);
         vec3 N = normalize(vec3(n.x, n.y * c - n.z * s, n.y * s + n.z * c));
-        vec3 L = normalize(vec3(-.55, .65, .52));
-        vec3 H = normalize(L + vec3(0., 0., 1.));
-        float spec = pow(max(dot(N, H), 0.), 68.) * .85;
-        vec3 kilau = vec3(1., .76, .78) * spec * alpha;
+        vec3 L1 = normalize(vec3(-.52, .68, .52));
+        vec3 L2 = normalize(vec3(.55, .45, .7));
+        vec3 H1 = normalize(L1 + vec3(0., 0., 1.));
+        vec3 H2 = normalize(L2 + vec3(0., 0., 1.));
+        float spec1 = pow(max(dot(N, H1), 0.), 76.) * .95;
+        float spec2 = pow(max(dot(N, H2), 0.), 36.) * .28;
+        vec3 kilau = (vec3(1., .8, .82) * spec1 + vec3(.95, .18, .22) * spec2) * alpha;
         gl_FragColor = vec4(kilau, 0.);
         return;
       }
@@ -909,15 +910,15 @@ function buatKaos3D() {
       bool adalahPantulan = mode > 1.5 && mode < 2.5;
       if (adalahPantulan) {
         if (vW.y > Y_KOLAM) discard;
-        vec2 qKolam = vec2(vW.x / 1.06, vW.z / .78);
-        if (danauSDF(qKolam) > -.01) discard;
+        vec2 qKolam = vec2(vW.x / 1.08, vW.z / .8);
+        if (danauSDF(qKolam) > -.012) discard;
       }
 
       if (vI.x > 2.5) {
-        vec3 dalamGelap = dasar * mix(.2, .32, studio);
+        vec3 dalamGelap = dasar * .2;
         if (adalahPantulan) {
-          float pudar = exp(-max(0., Y_KOLAM - vW.y) * 1.7) * mix(.45, .62, studio);
-          gl_FragColor = vec4(dalamGelap * vec3(1., .55, .6), pudar);
+          float pudar = exp(-max(0., Y_KOLAM - vW.y) * 1.65) * .48;
+          gl_FragColor = vec4(dalamGelap * vec3(1., .5, .56), pudar);
         } else {
           gl_FragColor = vec4(dalamGelap, 1.);
         }
@@ -927,14 +928,13 @@ function buatKaos3D() {
       vec3 p = vP, warna = dasar;
       float ax = abs(p.x), s = sign(p.x), w = abs(vI.y), badan = 1. - w, jahit = 0.;
       if (vI.x < .5) {
-        vec2 leher = vec2(p.x / .2, (p.z - .02) / .15);
+        vec2 leher = vec2(p.x / .195, (p.z - .02) / .145);
         if (p.y > .55 && dot(leher, leher) < 1.) discard;
         vec2 e = vec2(ax, p.y) - vec2(.744, .206);
         float ujung = dot(e, vec2(.779, -.627)), lintang = length(vec2(dot(e, vec2(.627, .779)), p.z));
         if (ujung > 0. && lintang < .23) discard;
-        float bawah = p.y + .66 - .035 * p.x * p.x - .008 * sin(p.x * 13.);
-        if (bawah < 0.) discard;
-        jahit = max(garis(bawah - .042), garis(bawah - .058));
+        float bawah = p.y + .66 - .032 * p.x * p.x;
+        jahit = max(garis(bawah - .034), garis(bawah - .05));
         if (lintang < .2) jahit = max(jahit, max(garis(ujung + .036), garis(ujung + .052)));
         vec2 uv = vec2(p.x / 1.2 + .5, (.83 - p.y) / 1.83);
         vec3 cetak = p.z > 0. ? texture2D(depan, uv).rgb : texture2D(belakang, vec2(1. - uv.x, uv.y)).rgb;
@@ -942,7 +942,7 @@ function buatKaos3D() {
       } else warna = dasar * (.84 + .16 * abs(sin(atan(p.x, p.z - .02) * 64.)));
 
       float a1 = p.y * 3.1 + waktu * .7;
-      lipat(p.x * 15. + sin(a1) * 2.2 + puntir * p.y * 14., vec3(15., cos(a1) * 6.8 + puntir * 14., 0.), .011 * smoothstep(.35, -.8, p.y) * badan);
+      lipat(p.x * 15. + sin(a1) * 2.2 + puntir * p.y * 14., vec3(15., cos(a1) * 6.8 + puntir * 14., 0.), .011 * smoothstep(.35, -.64, p.y) * badan);
       lipat((p.y - ax * .75) * 31. + sin(p.x * 5.) * 1.5, vec3(-23. * s + cos(p.x * 5.) * 7.5, 31., 0.),
         .008 * exp(-(ax - .42) * (ax - .42) * 22. - (p.y - .08) * (p.y - .08) * 11.));
       float a3 = p.x * 6. + p.z * 5.;
@@ -961,27 +961,20 @@ function buatKaos3D() {
       float dalam = 1.;
       bool sisiDepan = adalahPantulan ? !gl_FrontFacing : gl_FrontFacing;
       if (!sisiDepan) { N = -N; dalam = .3; warna = dasar; jahit = 0.; }
-      vec3 L = normalize(mix(vec3(-.55, .55, .65), vec3(-.3, .62, .73), studio));
+      vec3 L = normalize(vec3(-.55, .55, .65));
       float sinar = max((dot(N, L) + .25) / 1.25, 0.);
-      float isiKanan = max(dot(N, normalize(vec3(.8, .15, .5))), 0.);
-      float isiAtas = max(dot(N, normalize(vec3(0., .85, .52))), 0.);
-      float terangMerah = .4 + .56 * sinar + .13 * isiKanan;
-      float terangStudio = .68 + .44 * sinar + .24 * isiKanan + .12 * isiAtas;
-      float terang = mix(terangMerah, terangStudio, studio);
-      float kilap = pow(max(dot(N, normalize(L + vec3(0, 0, 1))), 0.), mix(6., 10., studio));
+      float terang = .4 + .56 * sinar + .13 * max(dot(N, normalize(vec3(.8, .15, .5))), 0.);
+      float kilap = pow(max(dot(N, normalize(L + vec3(0, 0, 1))), 0.), 6.);
       float tepi = pow(1. - clamp(abs(N.z), 0., 1.), 2.6);
-      float gelap = mix(1. - .75 * dasar.g, 1. - .55 * dasar.g, studio);
+      float gelap = 1. - .75 * dasar.g;
       float serat = fract(sin(dot(floor(p.xy * 330.), vec2(12.9, 78.2))) * 43758.5) - .5;
-      vec3 warnaKilap = mix(vec3(.115, .095, .1), vec3(.14, .14, .15), studio);
-      vec3 warnaTepi = mix(vec3(.72, .02, .07), vec3(.88, .91, .98) * .55, studio);
-      warna = warna * terang * (1. - .22 * jahit) + (warnaKilap * kilap + .035 * sinar * sinar + .05 * jahit * sinar) * gelap;
-      warna = warna * vI.z + warnaTepi * tepi * vI.z + serat * .018;
+      warna = warna * terang * (1. - .22 * jahit) + (vec3(.115, .095, .1) * kilap + .035 * sinar * sinar + .05 * jahit * sinar) * gelap;
+      warna = warna * vI.z + vec3(.72, .02, .07) * tepi * vI.z + serat * .018;
 
       if (adalahPantulan) {
         float jarak = max(0., Y_KOLAM - vW.y);
-        float pudar = exp(-jarak * 1.55) * mix(.52, .68, studio);
-        vec3 serapDarah = mix(vec3(1., .38, .44), vec3(1., .58, .62), studio);
-        gl_FragColor = vec4(warna * dalam * serapDarah, pudar);
+        float pudar = exp(-jarak * 1.48) * .56;
+        gl_FragColor = vec4(warna * dalam * vec3(1., .36, .42), pudar);
       } else {
         gl_FragColor = vec4(warna * dalam, 1.);
       }
@@ -1019,7 +1012,7 @@ function buatKaos3D() {
     return a;
   });
   const U = {};
-  ["sudut", "miring", "waktu", "puntir", "goyang", "angkat", "depan", "belakang", "dasar", "mode", "studio"].forEach(k => U[k] = gl.getUniformLocation(program, k));
+  ["sudut", "miring", "waktu", "puntir", "goyang", "angkat", "depan", "belakang", "dasar", "mode"].forEach(k => U[k] = gl.getUniformLocation(program, k));
   gl.uniform1i(U.depan, 0);
   gl.uniform1i(U.belakang, 1);
 
@@ -1102,7 +1095,7 @@ function buatKaos3D() {
   let hilang = false;
   kanvas.addEventListener("webglcontextlost", () => { hilang = true; kanvas.hidden = true; });
 
-  return (p, sudut, gerak, miring, waktu, studio) => {
+  return (p, sudut, gerak, miring, waktu) => {
     if (hilang) return false;
     const m = simpanan[p.id];
     if (!m) siapkan(p);
@@ -1123,9 +1116,8 @@ function buatKaos3D() {
     gl.uniform1f(U.goyang, gerak.goyang.x);
     gl.uniform2f(U.angkat, gerak.kanan.x, gerak.kiri.x);
     gl.uniform3fv(U.dasar, m.dasar);
-    gl.uniform1f(U.studio, studio);
 
-    // 1. Dasar danau darah kental 3D
+    // 1. Dasar genangan darah realistis bergerak
     gl.disable(gl.DEPTH_TEST);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -1135,7 +1127,7 @@ function buatKaos3D() {
     lokasi.forEach((a, i) => gl.vertexAttribPointer(a, 3, gl.FLOAT, false, 36, i * 12));
     gl.drawElements(gl.TRIANGLES, danauMesh.indeks.length, gl.UNSIGNED_SHORT, 0);
 
-    // 2. Pantulan kaos 3D di atas permukaan darah
+    // 2. Pantulan kaos 3D beriak di permukaan darah
     gl.enable(gl.DEPTH_TEST);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     gl.uniform1f(U.mode, 2);
@@ -1153,7 +1145,7 @@ function buatKaos3D() {
     lokasi.forEach((a, i) => gl.vertexAttribPointer(a, 3, gl.FLOAT, false, 36, i * 12));
     gl.drawElements(gl.TRIANGLES, danauMesh.indeks.length, gl.UNSIGNED_SHORT, 0);
 
-    // 4. Kaos 3D utama utuh di atas semuanya
+    // 4. Kaos 3D utama utuh di atas genangan darah
     gl.clear(gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.DEPTH_TEST);
     gl.disable(gl.BLEND);
@@ -1166,30 +1158,30 @@ function buatKaos3D() {
   };
 }
 
-/* ===== Lagu ===== */
-const lagu = new Audio(LAGU), tombolLagu = $("#musikAtas"), pemicu = ["touchend", "click", "keydown"];
+/* ===== Pemutar Lagu (menggunakan konstanta LAGU) ===== */
+const audioLagu = new Audio(LAGU), tombolLagu = $("#musikAtas"), pemicu = ["touchend", "click", "keydown"];
 let laguAda = true;
-lagu.loop = true;
-lagu.preload = "auto";
+audioLagu.loop = true;
+audioLagu.preload = "auto";
 function tampilLagu() {
-  const bunyi = laguAda && !lagu.paused;
+  const bunyi = laguAda && !audioLagu.paused;
   tombolLagu.setAttribute("aria-pressed", bunyi);
   tombolLagu.setAttribute("aria-label", bunyi ? "Jeda lagu" : "Putar lagu");
   document.body.classList.toggle("ada-lagu", bunyi);
 }
 const berhentiMenunggu = () => pemicu.forEach(j => removeEventListener(j, saatSentuh, true));
-const putarLagu = () => lagu.play().then(() => { berhentiMenunggu(); tampilLagu(); });
+const putarLagu = () => audioLagu.play().then(() => { berhentiMenunggu(); tampilLagu(); });
 function saatSentuh(e) {
   if (!tombolLagu.contains(e.target)) putarLagu().catch(() => {});
 }
-lagu.onplay = lagu.onpause = tampilLagu;
-lagu.onerror = () => { laguAda = false; berhentiMenunggu(); lagu.pause(); tampilLagu(); };
+audioLagu.onplay = audioLagu.onpause = tampilLagu;
+audioLagu.onerror = () => { laguAda = false; berhentiMenunggu(); audioLagu.pause(); tampilLagu(); };
 pemicu.forEach(j => addEventListener(j, saatSentuh, true));
 putarLagu().catch(() => {});
 tombolLagu.onclick = () => {
   berhentiMenunggu();
-  if (laguAda && !lagu.paused) return lagu.pause();
-  putarLagu().catch(() => beritahu(laguAda ? "Lagu belum bisa diputar. Tekan sekali lagi." : "Lagu belum ada. Upload file lagu.mp3 ke GitHub."));
+  if (laguAda && !audioLagu.paused) return audioLagu.pause();
+  putarLagu().catch(() => beritahu(laguAda ? "Lagu belum bisa diputar. Tekan sekali lagi." : `File ${LAGU} belum ditemukan di GitHub.`));
 };
 
 /* ===== Putaran kaos utama & Link Langsung Produk ===== */
@@ -1206,12 +1198,11 @@ const produkDariHash = () => {
   return PRODUK.find(p => p.id.toLowerCase() === id);
 };
 let utama = produkDariHash() || PRODUK[0], sudut = 0, halus = 0, laju = 0, tujuan = null, dorong = 0, tahan = false, jeda = false;
-let studioAktif = false, nilaiStudio = 0;
 let xLama = 0, diam = 0, miring = .05, arahMiring = .05, lalu = performance.now(), pakai3D = false;
 
 function pilihUtama(p, ubahHash = true) {
   utama = p; tujuan = null; dorong = 0;
-  sudut = halus = -25; laju = 0;
+  sudut = halus = -22; laju = 0;
   imgUtama.alt = p.nama;
   $$("#pilihan button").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === p.id));
   if (ubahHash && history.replaceState) {
@@ -1246,7 +1237,6 @@ function jalan(w) {
   halus += (sudut - halus) * Math.min(.16 * dt, 1);
   if (dt) laju += (jepit((halus - lamaHalus) / dt, -12, 12) - laju) * Math.min(.2 * dt, 1);
   miring += (arahMiring - miring) * .05;
-  nilaiStudio += ((studioAktif ? 1 : 0) - nilaiStudio) * (tenang ? 1 : Math.min(.14 * dt, 1));
   const detik = w / 1000;
   if (!tenang) {
     const naik = Math.min(.23, Math.abs(laju) * .06);
@@ -1259,7 +1249,7 @@ function jalan(w) {
   }
 
   if (panggung.getBoundingClientRect().bottom > 0) {
-    pakai3D = Boolean(kaos3D && kaos3D(utama, halus * Math.PI / 180, gerak, miring, tenang ? 0 : detik, nilaiStudio));
+    pakai3D = Boolean(kaos3D && kaos3D(utama, halus * Math.PI / 180, gerak, miring, tenang ? 0 : detik));
     imgUtama.hidden = pakai3D;
     if (!pakai3D) {
       const d = ((halus % 360) + 360) % 360;
@@ -1293,13 +1283,6 @@ $("#jeda").onclick = e => {
   jeda = !jeda;
   e.currentTarget.setAttribute("aria-pressed", jeda);
   e.currentTarget.textContent = jeda ? "Lanjutkan" : "Jeda";
-};
-$("#lampu").onclick = e => {
-  studioAktif = !studioAktif;
-  e.currentTarget.setAttribute("aria-pressed", studioAktif);
-  e.currentTarget.textContent = studioAktif ? "Mode Gelap" : "Lampu Studio";
-  panggung.classList.toggle("studio", studioAktif);
-  beritahu(studioAktif ? "Pencahayaan lampu studio aktif" : "Mode pencahayaan merah gelap aktif");
 };
 $("#pesanIni").onclick = () => {
   $("#cari").value = ""; saringan = "semua"; saring();
