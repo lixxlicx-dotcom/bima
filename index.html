@@ -14,7 +14,7 @@ body{font-family:Manrope,system-ui,sans-serif;line-height:1.6;color:var(--teks);
 a{color:inherit}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
-button:disabled{opacity:.4;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+button:disabled{opacity:.38;cursor:not-allowed;transform:none!important;box-shadow:none!important}
 :focus-visible{outline:2px solid var(--terang);outline-offset:3px}
 h1,h2,h3,.logo{font-family:var(--judul);font-weight:400;line-height:1.1}
 h2{font-size:2.8rem;margin-bottom:16px;text-shadow:0 3px 0 #7a0009,0 0 24px #d9041699}
@@ -29,15 +29,99 @@ header{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:20px;
 nav{display:flex;gap:20px}
 nav a{text-decoration:none;color:var(--redup);transition:color .4s}
 nav a:hover{color:var(--teks)}
-.btn,.chip{position:relative;overflow:hidden;border:1px solid var(--garis);background:var(--panel);border-radius:8px;padding:9px 16px;font-weight:700;text-decoration:none;text-align:center;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s,border-color .45s,background-color .45s}
-.btn:hover,.chip:hover{border-color:var(--terang);transform:translateY(-2px);box-shadow:0 6px 22px #d9041666}
-.btn:active,.chip:active{transform:scale(.95)}
-.utama{background:linear-gradient(110deg,#7d000b,#e30618,#7d000b);background-size:200%;border-color:#ff445266;animation:alir 5s linear infinite}
-@keyframes alir{to{background-position:-200% 0}}
-.utama::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:35%;background:linear-gradient(90deg,transparent,#fff6,transparent);transform:skewX(-20deg);animation:kilat 3.6s infinite}
-@keyframes kilat{55%,100%{left:140%}}
-.chip[aria-pressed=true]{background:var(--merah);border-color:var(--terang)}
-#lampu[aria-pressed=true]{background:#f8eeee;color:#180406;border-color:#fff;box-shadow:0 0 22px #ffffff77}
+
+/* ===== Liquid Glass Buttons ===== */
+.btn,.chip,.jumlah button,.suka,.melayang{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.24);
+  background:linear-gradient(135deg,rgba(255,255,255,.15) 0%,rgba(255,255,255,.04) 48%,rgba(217,4,22,.16) 100%);
+  backdrop-filter:blur(16px) saturate(180%);
+  -webkit-backdrop-filter:blur(16px) saturate(180%);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255,255,255,.45),
+    inset 0 -1.5px 2px rgba(0,0,0,.48),
+    inset 0 0 14px rgba(255,255,255,.06),
+    0 8px 22px rgba(0,0,0,.42);
+  color:var(--teks);
+  text-shadow:0 1px 2px rgba(0,0,0,.55);
+  transition:transform .38s cubic-bezier(.22,1,.36,1),box-shadow .38s,border-color .38s,background .38s,color .38s;
+}
+.btn,.chip{padding:9px 16px;font-weight:700;text-decoration:none;text-align:center}
+.btn::before,.chip::before,.jumlah button::before,.suka::before,.melayang::before{
+  content:"";
+  position:absolute;
+  inset:1px 2px auto 2px;
+  height:48%;
+  border-radius:12px 12px 50% 50% / 10px 10px 6px 6px;
+  background:linear-gradient(180deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,.04) 75%,transparent 100%);
+  pointer-events:none;
+  z-index:1;
+}
+.btn::after,.chip::after,.suka::after,.melayang::after{
+  content:"";
+  position:absolute;
+  top:-20%;
+  bottom:-20%;
+  left:-75%;
+  width:42%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);
+  transform:skewX(-22deg);
+  pointer-events:none;
+  transition:left .65s cubic-bezier(.22,1,.36,1);
+  z-index:1;
+}
+.btn:hover,.chip:hover,.jumlah button:hover,.suka:hover,.melayang:hover{
+  border-color:rgba(255,155,165,.62);
+  transform:translateY(-2px);
+  background:linear-gradient(135deg,rgba(255,255,255,.22) 0%,rgba(255,80,95,.12) 50%,rgba(217,4,22,.28) 100%);
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255,255,255,.65),
+    inset 0 -1.5px 2px rgba(0,0,0,.45),
+    inset 0 0 18px rgba(255,120,130,.16),
+    0 10px 26px rgba(217,4,22,.38);
+}
+.btn:hover::after,.chip:hover::after,.suka:hover::after,.melayang:hover::after{left:145%}
+.btn:active,.chip:active,.jumlah button:active,.suka:active,.melayang:active{
+  transform:scale(.95);
+  box-shadow:
+    inset 0 2px 4px rgba(0,0,0,.55),
+    inset 0 0 12px rgba(255,255,255,.15),
+    0 3px 10px rgba(0,0,0,.4);
+}
+.utama{
+  border-color:rgba(255,145,155,.55);
+  background:linear-gradient(135deg,rgba(255,65,80,.46) 0%,rgba(195,5,24,.56) 52%,rgba(120,0,12,.68) 100%);
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255,220,224,.62),
+    inset 0 -2px 3px rgba(60,0,6,.65),
+    inset 0 0 18px rgba(255,90,105,.24),
+    0 8px 26px rgba(217,4,22,.45);
+}
+.utama::after{animation:kilat 3.8s infinite}
+@keyframes kilat{0%,45%{left:-75%}75%,100%{left:145%}}
+.chip[aria-pressed=true],.suka[aria-pressed=true],#musikAtas[aria-pressed=true]{
+  border-color:rgba(255,175,182,.72);
+  background:linear-gradient(135deg,rgba(255,75,90,.55) 0%,rgba(205,6,26,.65) 55%,rgba(130,0,14,.72) 100%);
+  color:#fff;
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255,235,238,.7),
+    inset 0 -1.5px 2px rgba(55,0,5,.6),
+    0 0 22px rgba(217,4,22,.55);
+}
+#lampu[aria-pressed=true]{
+  background:linear-gradient(135deg,rgba(255,255,255,.82) 0%,rgba(232,238,250,.58) 55%,rgba(205,215,235,.68) 100%);
+  color:#180406;
+  text-shadow:none;
+  border-color:rgba(255,255,255,.95);
+  box-shadow:
+    inset 0 1.5px 2px #fff,
+    inset 0 -1.5px 2px rgba(140,155,180,.45),
+    0 0 24px rgba(255,255,255,.5);
+}
+
 .baris{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .hero{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:20px;padding-top:36px}
 .panggung{position:relative;width:min(100%,540px,max(340px,calc(100vh - 250px)));aspect-ratio:1;margin:auto;touch-action:pan-y;cursor:grab;user-select:none}
@@ -49,7 +133,7 @@ nav a:hover{color:var(--teks)}
 .panggung img{filter:drop-shadow(0 0 3px #ff4452)}
 .panggung.studio img{filter:drop-shadow(0 10px 22px #ffffff44)}
 .tengah{justify-content:center;text-align:center;margin-top:10px}
-input{width:100%;background:#0a0304;border:1px solid var(--garis);border-radius:8px;padding:11px 13px}
+input{width:100%;background:#0a0304;border:1px solid var(--garis);border-radius:10px;padding:11px 13px}
 #cari{max-width:320px;margin-bottom:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px;margin-top:24px}
 .kartu{position:relative;display:flex;flex-direction:column;gap:12px;padding:18px;border:1px solid var(--garis);border-radius:18px;background:linear-gradient(#1d080bee,#0b0304ee);animation:muncul .6s both;transition:box-shadow .6s,border-color .6s}
@@ -61,12 +145,12 @@ input{width:100%;background:#0a0304;border:1px solid var(--garis);border-radius:
 .foto img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 2px #ff6b75) drop-shadow(0 14px 24px #d9041677);transition:scale .9s cubic-bezier(.22,1,.36,1)}
 .foto:hover img{scale:1.08}
 .kartu.habis .foto img{filter:grayscale(.6) contrast(.95) drop-shadow(0 10px 18px #000a);opacity:.78}
-.status{position:absolute;top:16px;left:16px;z-index:2;padding:5px 11px;border-radius:99px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--garis);background:#0a0304dd}
+.status{position:absolute;top:16px;left:16px;z-index:2;padding:5px 11px;border-radius:99px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--garis);background:#0a0304dd;backdrop-filter:blur(8px)}
 .status.ready{border-color:#ff445288;color:#ffd6d9;background:#3a050bdd}
 .status.preorder{border-color:#f59e0b88;color:#fde68a;background:#331d05dd}
 .status.soldout{border-color:#6b5b5d;color:#b8a5a7;background:#181011ee}
-.suka{position:absolute;top:14px;right:14px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid var(--garis);background:#0a0304;color:#6e4a4e;font-size:1.2rem}
-.suka[aria-pressed=true]{color:var(--terang);animation:pop .4s}
+.suka{position:absolute;top:14px;right:14px;z-index:2;width:42px;height:42px;border-radius:50%;color:#d8b4b8;font-size:1.2rem;display:grid;place-items:center}
+.suka[aria-pressed=true]{animation:pop .4s}
 @keyframes pop{50%{scale:1.35}}
 .kartu h3{font-size:2rem}
 .kartu p{color:var(--redup);flex:1}
@@ -74,7 +158,7 @@ input{width:100%;background:#0a0304;border:1px solid var(--garis);border-radius:
 .goyang{animation:goyang .4s}
 @keyframes goyang{25%{translate:-8px}75%{translate:8px}}
 .jumlah{display:inline-flex;align-items:center;gap:10px}
-.jumlah button{width:36px;height:36px;border-radius:8px;border:1px solid var(--garis);background:var(--panel)}
+.jumlah button{width:36px;height:36px;border-radius:11px;font-weight:800}
 ol{padding-left:22px}
 li::marker{color:var(--terang);font-weight:800}
 details{border-bottom:1px solid var(--garis);padding:14px 0}
@@ -95,8 +179,8 @@ label{display:grid;gap:4px;font-weight:700;font-size:.9rem}
 .tabel-ukuran th{color:var(--redup);font-weight:700}
 .tabel-ukuran tr.aktif{background:#d9041633;color:#fff;font-weight:700}
 footer{text-align:center;color:var(--redup);font-size:.85rem;padding:56px 20px 100px;max-width:640px;margin:auto}
-.melayang{position:fixed;bottom:16px;z-index:8;height:52px;border-radius:99px;border:0;display:grid;place-items:center;font-weight:800;text-decoration:none}
-.atas{right:16px;width:52px;background:var(--merah)}
+.melayang{position:fixed;bottom:16px;z-index:8;height:52px;border-radius:99px;display:grid;place-items:center;font-weight:800;text-decoration:none}
+.atas{right:16px;width:52px}
 dialog{color:var(--teks);background:#120507;border:1px solid var(--merah);padding:20px;overflow-y:auto}
 dialog::backdrop{background:#000d}
 #keranjang{margin:0 0 0 auto;width:min(100%,430px);height:100%;height:100dvh;max-height:100%;max-width:100%}
@@ -110,14 +194,13 @@ dialog::backdrop{background:#000d}
 #area{width:min(100%,65vh);aspect-ratio:1;margin:auto;overflow:hidden;cursor:zoom-in}
 #area img{width:100%;height:100%;object-fit:contain;transition:transform .4s}
 #area.dekat{touch-action:none;cursor:zoom-out}
-#pesan{position:fixed;top:112px;left:50%;translate:-50% 0;z-index:20;width:max-content;max-width:92%;background:var(--teks);color:#2a0004;font-weight:800;padding:9px 18px;border-radius:99px;text-align:center;opacity:0;pointer-events:none;transition:opacity .6s}
+#pesan{position:fixed;top:112px;left:50%;translate:-50% 0;z-index:20;width:max-content;max-width:92%;background:rgba(248,238,238,.92);backdrop-filter:blur(12px);color:#2a0004;font-weight:800;padding:9px 18px;border-radius:99px;text-align:center;opacity:0;pointer-events:none;transition:opacity .6s;box-shadow:0 8px 24px #0008}
 #pesan.tampil{opacity:1}
 .percik{position:fixed;z-index:30;translate:-50% -50%;pointer-events:none}
 .noda{position:absolute;z-index:-1;opacity:.55;pointer-events:none;max-width:70vw;height:auto}
 #koleksi,#ukuran{position:relative}
 #musikAtas{width:46px;min-height:44px;padding:0;font-size:1.4rem;line-height:1}
 #musikAtas span{display:inline-block}
-#musikAtas[aria-pressed=true]{background:var(--merah);border-color:var(--terang)}
 #musikAtas[aria-pressed=true] span{animation:nada .45s ease-in-out infinite alternate}
 @keyframes nada{from{transform:translateY(2px) rotate(-12deg)}to{transform:translateY(-2px) rotate(12deg) scale(1.2)}}
 header .btn{white-space:nowrap}
@@ -550,7 +633,7 @@ addEventListener("resize", aturHujan);
 aturHujan();
 document.body.classList.toggle("tanpa-efek", !efekAktif);
 
-/* ===== Kaos 3D + Danau Darah Kental 3D ===== */
+/* ===== Kaos 3D + Danau Darah Kental 3D + Pantulan Real-Time ===== */
 const jepit = (x, a, b) => Math.max(a, Math.min(b, x));
 const lunak = (a, b, x) => { const t = jepit((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const lebur = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * .25; };
@@ -662,7 +745,7 @@ function buatJaringDanau() {
     const tz = (j / nz) * 2 - 1;
     for (let i = 0; i <= nx; i++) {
       const tx = (i / nx) * 2 - 1;
-      data.push(tx * .9, -.68, tz * .64, 0, 1, 0, tx, tz, 1);
+      data.push(tx * 1.06, -.74, tz * .78, 0, 1, 0, tx, tz, 1);
     }
   }
   for (let j = 0; j < nz; j++) {
@@ -683,18 +766,20 @@ function buatKaos3D() {
     attribute vec3 p, nor, info;
     uniform mediump float sudut, miring, waktu, puntir, goyang, mode;
     uniform mediump vec2 angkat;
-    varying vec3 vP, vN, vI;
+    varying vec3 vP, vN, vI, vW;
     vec3 putarY(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(v.x * c + v.z * s, v.y, v.z * c - v.x * s); }
     vec3 putarZ(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(v.x * c - v.y * s, v.x * s + v.y * c, v.z); }
     void main() {
-      if (mode > .5) {
+      float Y_KOLAM = -.74;
+      float geserY = .12;
+      if (mode > .5 && mode < 1.5 || mode > 2.5) {
         vec3 q = p;
-        float tilt = miring + .2;
+        float tilt = miring + .22;
         float c = cos(tilt), s = sin(tilt);
         vec3 v = vec3(q.x, q.y * c - q.z * s, q.y * s + q.z * c);
-        v.y += sin(waktu * .9) * .005;
-        vP = p; vN = nor; vI = info;
-        gl_Position = vec4(v.x, v.y - .05, -v.z * .3, 1. - v.z / 4.5);
+        v.y += sin(waktu * .9) * .004;
+        vP = p; vN = nor; vI = info; vW = q;
+        gl_Position = vec4(v.x, v.y + geserY, -v.z * .3, 1. - v.z / 4.5);
         return;
       }
       vec3 q = p, n = nor;
@@ -714,18 +799,35 @@ function buatKaos3D() {
       q.z += sin(waktu * 1.6 + p.y * 4.5 + p.x * 3.5) * .024 * f * badan;
       q.y += sin(waktu * 1.3 + p.x * 5.) * .012 * f * f;
       vec3 v = putarY(q, sudut);
+      v.y += sin(waktu * .9) * .02;
+
+      if (mode > 1.5 && mode < 2.5) {
+        // Mode pantulan cermin di permukaan darah
+        v.y = 2. * Y_KOLAM - v.y;
+        float dist = max(0., Y_KOLAM - v.y);
+        v.x += sin(v.y * 22. + waktu * 2.6 + v.z * 8.) * .018 * clamp(dist * 1.8, 0., 1.);
+        v.z += cos(v.x * 18. - waktu * 2.1) * .015 * clamp(dist * 1.8, 0., 1.);
+        vW = v;
+        float tilt = miring + .22;
+        float c = cos(tilt), s = sin(tilt);
+        vec3 vt = vec3(v.x, v.y * c - v.z * s, v.y * s + v.z * c);
+        vP = p; vN = n; vI = info;
+        gl_Position = vec4(vt.x, vt.y + geserY, -vt.z * .3, 1. - vt.z / 4.5);
+        return;
+      }
+
+      vW = v;
       float c = cos(miring), s = sin(miring);
       v = vec3(v.x, v.y * c - v.z * s, v.y * s + v.z * c);
-      v.y += sin(waktu * .9) * .022;
       vP = p; vN = n; vI = info;
-      gl_Position = vec4(v.x, v.y - .05, -v.z * .3, 1. - v.z / 4.5);
+      gl_Position = vec4(v.x, v.y + geserY, -v.z * .3, 1. - v.z / 4.5);
     }`;
   const fs = `
     precision mediump float;
     uniform mediump float sudut, miring, waktu, puntir, mode, studio;
     uniform sampler2D depan, belakang;
     uniform vec3 dasar;
-    varying vec3 vP, vN, vI;
+    varying vec3 vP, vN, vI, vW;
     vec3 g = vec3(0.);
     void lipat(float fase, vec3 arah, float kuat) { g += cos(fase) * arah * kuat; }
     float garis(float d) { return 1. - smoothstep(.001, .0045, abs(d)); }
@@ -739,16 +841,16 @@ function buatKaos3D() {
         + .042 * cos(a * 7. + 2.1)
         + .025 * sin(a * 11. - waktu * .35);
       float d = r - batas;
-      d = min(d, length(q - vec2(-.78, .28)) - .115);
-      d = min(d, length(q - vec2(.81, .22)) - .1);
-      d = min(d, length(q - vec2(.52, .66)) - .082);
-      d = min(d, length(q - vec2(-.48, .68)) - .078);
+      d = min(d, length(q - vec2(-.76, .26)) - .11);
+      d = min(d, length(q - vec2(.79, .21)) - .095);
+      d = min(d, length(q - vec2(.5, .64)) - .08);
+      d = min(d, length(q - vec2(-.46, .66)) - .075);
       return d;
     }
     float tinggiDanau(vec2 q) {
       float d = danauSDF(q);
       float tepi = clamp(-d / .16, 0., 1.);
-      float kubah = sqrt(max(0., tepi * (2. - tepi))) * .095;
+      float kubah = sqrt(max(0., tepi * (2. - tepi))) * .09;
       float r = length(q);
       float riak = sin(r * 22. - waktu * 2.1) * .0055 * exp(-r * 1.35)
                  + sin(q.x * 9. + q.y * 7. - waktu * 1.1) * .0045 * tepi
@@ -757,34 +859,71 @@ function buatKaos3D() {
     }
 
     void main() {
-      if (mode > .5) {
+      float Y_KOLAM = -.74;
+      // Mode 1: Dasar danau darah kental 3D
+      if (mode > .5 && mode < 1.5) {
         vec2 q = vI.xy;
         float d = danauSDF(q);
-        float alpha = 1. - smoothstep(-.012, .012, d);
+        float alpha = 1. - smoothstep(-.014, .014, d);
         if (alpha <= .005) discard;
         float e = .012;
         float h = tinggiDanau(q);
         vec3 n = normalize(vec3((h - tinggiDanau(q + vec2(e, 0.))) / e, 1., (h - tinggiDanau(q + vec2(0., e))) / e));
-        float tilt = miring + .2;
+        float tilt = miring + .22;
         float c = cos(tilt), s = sin(tilt);
         vec3 N = normalize(vec3(n.x, n.y * c - n.z * s, n.y * s + n.z * c));
         vec3 L = normalize(vec3(-.55, .65, .52));
         float tebal = clamp(-d / .22, 0., 1.);
         float arus = .5 + .5 * sin(q.x * 6. - q.y * 5. + waktu * .6);
-        vec3 warna = mix(vec3(.52, .008, .02), vec3(.14, .0, .005), tebal * .75 + arus * .25);
-        float bayangan = 1. - .58 * exp(-dot(q * vec2(1.05, 1.35), q * vec2(1.05, 1.35)) * 2.7);
+        vec3 warna = mix(vec3(.48, .006, .018), vec3(.12, .0, .004), tebal * .75 + arus * .25);
+        float bayangan = 1. - .52 * exp(-dot(q * vec2(1.05, 1.35), q * vec2(1.05, 1.35)) * 2.6);
         warna *= bayangan;
         float sinar = max(dot(N, L), 0.);
-        warna *= mix(.52, .72, studio) + .65 * sinar;
-        vec3 H = normalize(L + vec3(0., 0., 1.));
-        warna += vec3(1., .76, .78) * pow(max(dot(N, H), 0.), 72.) * .95;
-        vec3 tepiDanau = mix(vec3(.8, .03, .07), vec3(1., .86, .88), studio);
-        warna += tepiDanau * pow(1. - clamp(abs(N.z), 0., 1.), 2.4) * .45;
+        warna *= mix(.5, .7, studio) + .62 * sinar;
+        vec3 tepiDanau = mix(vec3(.78, .03, .07), vec3(.95, .82, .85), studio);
+        warna += tepiDanau * pow(1. - clamp(abs(N.z), 0., 1.), 2.4) * .42;
         gl_FragColor = vec4(warna * alpha, alpha);
         return;
       }
 
-      if (vI.x > 2.5) { gl_FragColor = vec4(dasar * mix(.2, .32, studio), 1.); return; }
+      // Mode 3: Kilau basah di atas pantulan darah
+      if (mode > 2.5) {
+        vec2 q = vI.xy;
+        float d = danauSDF(q);
+        float alpha = 1. - smoothstep(-.014, .014, d);
+        if (alpha <= .005) discard;
+        float e = .012;
+        float h = tinggiDanau(q);
+        vec3 n = normalize(vec3((h - tinggiDanau(q + vec2(e, 0.))) / e, 1., (h - tinggiDanau(q + vec2(0., e))) / e));
+        float tilt = miring + .22;
+        float c = cos(tilt), s = sin(tilt);
+        vec3 N = normalize(vec3(n.x, n.y * c - n.z * s, n.y * s + n.z * c));
+        vec3 L = normalize(vec3(-.55, .65, .52));
+        vec3 H = normalize(L + vec3(0., 0., 1.));
+        float spec = pow(max(dot(N, H), 0.), 68.) * .85;
+        vec3 kilau = vec3(1., .76, .78) * spec * alpha;
+        gl_FragColor = vec4(kilau, 0.);
+        return;
+      }
+
+      bool adalahPantulan = mode > 1.5 && mode < 2.5;
+      if (adalahPantulan) {
+        if (vW.y > Y_KOLAM) discard;
+        vec2 qKolam = vec2(vW.x / 1.06, vW.z / .78);
+        if (danauSDF(qKolam) > -.01) discard;
+      }
+
+      if (vI.x > 2.5) {
+        vec3 dalamGelap = dasar * mix(.2, .32, studio);
+        if (adalahPantulan) {
+          float pudar = exp(-max(0., Y_KOLAM - vW.y) * 1.7) * mix(.45, .62, studio);
+          gl_FragColor = vec4(dalamGelap * vec3(1., .55, .6), pudar);
+        } else {
+          gl_FragColor = vec4(dalamGelap, 1.);
+        }
+        return;
+      }
+
       vec3 p = vP, warna = dasar;
       float ax = abs(p.x), s = sign(p.x), w = abs(vI.y), badan = 1. - w, jahit = 0.;
       if (vI.x < .5) {
@@ -816,10 +955,12 @@ function buatKaos3D() {
       n = normalize(n - (g - n * dot(g, n)));
       float c = cos(sudut), si = sin(sudut);
       n = vec3(n.x * c + n.z * si, n.y, n.z * c - n.x * si);
+      if (adalahPantulan) n.y = -n.y;
       c = cos(miring); si = sin(miring);
       vec3 N = vec3(n.x, n.y * c - n.z * si, n.y * si + n.z * c);
       float dalam = 1.;
-      if (!gl_FrontFacing) { N = -N; dalam = .3; warna = dasar; jahit = 0.; }
+      bool sisiDepan = adalahPantulan ? !gl_FrontFacing : gl_FrontFacing;
+      if (!sisiDepan) { N = -N; dalam = .3; warna = dasar; jahit = 0.; }
       vec3 L = normalize(mix(vec3(-.55, .55, .65), vec3(-.3, .62, .73), studio));
       float sinar = max((dot(N, L) + .25) / 1.25, 0.);
       float isiKanan = max(dot(N, normalize(vec3(.8, .15, .5))), 0.);
@@ -835,7 +976,15 @@ function buatKaos3D() {
       vec3 warnaTepi = mix(vec3(.72, .02, .07), vec3(.88, .91, .98) * .55, studio);
       warna = warna * terang * (1. - .22 * jahit) + (warnaKilap * kilap + .035 * sinar * sinar + .05 * jahit * sinar) * gelap;
       warna = warna * vI.z + warnaTepi * tepi * vI.z + serat * .018;
-      gl_FragColor = vec4(warna * dalam, 1.);
+
+      if (adalahPantulan) {
+        float jarak = max(0., Y_KOLAM - vW.y);
+        float pudar = exp(-jarak * 1.55) * mix(.52, .68, studio);
+        vec3 serapDarah = mix(vec3(1., .38, .44), vec3(1., .58, .62), studio);
+        gl_FragColor = vec4(warna * dalam * serapDarah, pudar);
+      } else {
+        gl_FragColor = vec4(warna * dalam, 1.);
+      }
     }`;
 
   const program = gl.createProgram();
@@ -976,13 +1125,8 @@ function buatKaos3D() {
     gl.uniform3fv(U.dasar, m.dasar);
     gl.uniform1f(U.studio, studio);
 
-    gl.disable(gl.BLEND);
-    gl.uniform1f(U.mode, 0);
-    gl.bindBuffer(gl.ARRAY_BUFFER, kaosVbo);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, kaosIbo);
-    lokasi.forEach((a, i) => gl.vertexAttribPointer(a, 3, gl.FLOAT, false, 36, i * 12));
-    gl.drawElements(gl.TRIANGLES, kaosMesh.indeks.length, gl.UNSIGNED_SHORT, 0);
-
+    // 1. Dasar danau darah kental 3D
+    gl.disable(gl.DEPTH_TEST);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.uniform1f(U.mode, 1);
@@ -990,6 +1134,34 @@ function buatKaos3D() {
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, danauIbo);
     lokasi.forEach((a, i) => gl.vertexAttribPointer(a, 3, gl.FLOAT, false, 36, i * 12));
     gl.drawElements(gl.TRIANGLES, danauMesh.indeks.length, gl.UNSIGNED_SHORT, 0);
+
+    // 2. Pantulan kaos 3D di atas permukaan darah
+    gl.enable(gl.DEPTH_TEST);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.uniform1f(U.mode, 2);
+    gl.bindBuffer(gl.ARRAY_BUFFER, kaosVbo);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, kaosIbo);
+    lokasi.forEach((a, i) => gl.vertexAttribPointer(a, 3, gl.FLOAT, false, 36, i * 12));
+    gl.drawElements(gl.TRIANGLES, kaosMesh.indeks.length, gl.UNSIGNED_SHORT, 0);
+
+    // 3. Kilau basah permukaan darah di atas pantulan
+    gl.disable(gl.DEPTH_TEST);
+    gl.blendFunc(gl.ONE, gl.ONE);
+    gl.uniform1f(U.mode, 3);
+    gl.bindBuffer(gl.ARRAY_BUFFER, danauVbo);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, danauIbo);
+    lokasi.forEach((a, i) => gl.vertexAttribPointer(a, 3, gl.FLOAT, false, 36, i * 12));
+    gl.drawElements(gl.TRIANGLES, danauMesh.indeks.length, gl.UNSIGNED_SHORT, 0);
+
+    // 4. Kaos 3D utama utuh di atas semuanya
+    gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);
+    gl.disable(gl.BLEND);
+    gl.uniform1f(U.mode, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, kaosVbo);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, kaosIbo);
+    lokasi.forEach((a, i) => gl.vertexAttribPointer(a, 3, gl.FLOAT, false, 36, i * 12));
+    gl.drawElements(gl.TRIANGLES, kaosMesh.indeks.length, gl.UNSIGNED_SHORT, 0);
     return true;
   };
 }
