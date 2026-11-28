@@ -334,7 +334,7 @@ header .btn{white-space:nowrap}
 
 <script>
 /* ===== EDIT DI SINI ===== */
-const LAGU = "lagu.mp3";
+const LAGU = "LAGU.mp3";
 const WA = "6288989621608";
 // harga: isi angka tanpa titik, contoh 150000. null = tanya admin.
 // status: "ready" (tersedia), "preorder" (pre-order), atau "soldout" (habis).
@@ -636,10 +636,9 @@ function jarakBadan(x, y, z) {
   const a = lengkung(P[0][1], P[1][1], P[2][1], P[3][1], t), b = lengkung(P[0][2], P[1][2], P[2][2], P[3][2], t);
   const u = ax / a, v = Math.abs(z) / b, un = u * u * Math.sqrt(u), vn = v * v * Math.sqrt(v), q = (un + vn) ** .4;
   const d = q < .3 ? -.15 : (q - 1) * q * Math.sqrt(q) / Math.hypot(u ? un / u / a : 0, v ? vn / v / b : 0);
-  const s = Math.max(0, ax - .18);
-  const bahu = y - (.805 - .5 * s * s / (s + .08));
-  const hemY = -.66 + .032 * x * x;
-  return -lebur(lebur(-d, -bahu, .13), -(hemY - y), .022);
+  const s = Math.hypot(ax, .16) - .16;
+  const bahu = y - (.805 - .46 * s * s / (s + .11));
+  return Math.max(-lebur(-d, -bahu, .14), -.79 - y);
 }
 function jarakLengan(x, y, z) {
   const ax = Math.abs(x), t = jepit(((ax - .44) * .46 + (y - .45) * -.37) / .3485, 0, .86), s = Math.min(t, 1);
@@ -649,13 +648,13 @@ function jarakLengan(x, y, z) {
 function jarakKaos(x, y, z) {
   const ax = Math.abs(x);
   let d = lebur(jarakBadan(x, y, z), jarakLengan(x, y, z), .09);
-  d += .011 * Math.sin(x * 13 + 2.2 * Math.sin(y * 3.3)) * lunak(.35, -.64, y);
+  d += .012 * Math.sin(x * 13 + 2.2 * Math.sin(y * 3.3)) * lunak(.45, -.8, y);
   d += .006 * Math.sin((y - ax * .8) * 27) * Math.exp(-((ax - .45) ** 2 * 20 + (y - .12) ** 2 * 14));
   return d;
 }
 
 function buatJaring() {
-  const h = .021, asal = [-.98, -.74, -.37], nx = 95, ny = 80, nz = 36;
+  const h = .021, asal = [-.98, -.84, -.37], nx = 95, ny = 85, nz = 36;
   const nilai = new Float32Array(nx * ny * nz), simpul = new Int32Array(nx * ny * nz).fill(-1);
   for (let k = 0, o = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++, o++)
     nilai[o] = jarakKaos(asal[0] + i * h, asal[1] + j * h, asal[2] + k * h);
@@ -692,8 +691,12 @@ function buatJaring() {
     const d = jepit(jarakKaos(...p), -.01, .01), q = p.map((v, s) => v - n[s] * d);
     let tutup = 0;
     for (const j of [.04, .1, .2]) tutup += jepit(1 - jarakKaos(...q.map((v, s) => v + n[s] * j)) / j, 0, 1);
-    const [x, y, z] = q, lengan = jepit((jarakBadan(x, y, z) - jarakLengan(x, y, z)) / .09 + .5, 0, 1)
-- lunak(0, 1, ((Math.abs(x) - .44) * .46 + (y - .45) * -.37) / .3485);
+    const [x, y, z] = q;
+    const lengan = jepit(
+      jepit((jarakBadan(x, y, z) - jarakLengan(x, y, z)) / .09 + .5, 0, 1)
+      - lunak(0, 1, ((Math.abs(x) - .44) * .46 + (y - .45) * -.37) / .3485),
+      0, 1
+    );
     data.push(...q, ...n, 0, lengan * Math.sign(x), 1 - .17 * tutup);
   }
   const awal = titik.length, nu = 96, nv = 10;
@@ -732,7 +735,7 @@ function buatJaringDanau() {
     const tz = (j / nz) * 2 - 1;
     for (let i = 0; i <= nx; i++) {
       const tx = (i / nx) * 2 - 1;
-      data.push(tx * 1.08, -.78, tz * .8, 0, 1, 0, tx, tz, 1);
+      data.push(tx * 1.08, -.80, tz * .8, 0, 1, 0, tx, tz, 1);
     }
   }
   for (let j = 0; j < nz; j++) {
@@ -758,8 +761,8 @@ function buatKaos3D() {
     vec3 putarY(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(v.x * c + v.z * s, v.y, v.z * c - v.x * s); }
     vec3 putarZ(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(v.x * c - v.y * s, v.x * s + v.y * c, v.z); }
     void main() {
-      float Y_KOLAM = -.78;
-      float geserY = .15;
+      float Y_KOLAM = -.80;
+      float geserY = .14;
       if ((mode > .5 && mode < 1.5) || mode > 2.5) {
         vec3 q = p;
         float tilt = miring + .24;
@@ -773,26 +776,28 @@ function buatKaos3D() {
       float w = abs(info.y), sisi = sign(info.y);
       if (w > 0.) {
         vec3 bahu = vec3(.44 * sisi, .47, 0.);
-        float a = (sisi > 0. ? angkat.x : angkat.y) * sisi * w, b = -puntir * 1.2 * w;
+        float a = (sisi > 0. ? angkat.x : angkat.y) * sisi * w, b = -puntir * 1.15 * w;
         q = bahu + putarY(putarZ(q - bahu, a), b);
         n = putarY(putarZ(n, a), b);
-        q.z += sin(waktu * 2.1 + w * 4. + sisi * 2.) * .024 * w * w;
-        q.y += sin(waktu * 2.7 + p.z * 9. + sisi) * .01 * w * w;
+        q.z += sin(waktu * 2.1 + w * 4. + sisi * 2.) * .026 * w;
+        q.y += sin(waktu * 2.7 + p.z * 9. + sisi) * .012 * w;
       }
-      float f = smoothstep(.55, -.66, p.y), badan = 1. - w;
-      float t = -puntir * f * 1.25 * badan;
+      float f = smoothstep(.86, -.72, p.y), badan = 1. - w;
+      float t = -puntir * (f * 1.15 + .16) * badan;
       q = putarY(q, t); n = putarY(n, t);
-      q.x += goyang * f * f + sin(waktu * 1.1 + p.y * 3.) * .012 * f;
-      q.z += sin(waktu * 1.6 + p.y * 4.5 + p.x * 3.5) * .022 * f * badan;
-      q.y += sin(waktu * 1.3 + p.x * 5.) * .01 * f * f;
+      float miringAtas = sin(waktu * 1.25) * .028 * smoothstep(.1, .82, p.y);
+      q = putarZ(q, miringAtas); n = putarZ(n, miringAtas);
+      q.x += goyang * f * f + sin(waktu * 1.1 + p.y * 3.) * .013 * f;
+      q.z += sin(waktu * 1.65 + p.y * 4.2 + p.x * 3.5) * .022 * f * badan + cos(waktu * 1.4 + p.x * 4.5) * .01 * smoothstep(-.1, .8, p.y);
+      q.y += sin(waktu * 1.35 + p.x * 4.8) * .011 * f;
       vec3 v = putarY(q, sudut);
       v.y += sin(waktu * .95) * .018;
 
       if (mode > 1.5 && mode < 2.5) {
         v.y = 2. * Y_KOLAM - v.y;
         float dist = max(0., Y_KOLAM - v.y);
-        float riakX = sin(v.y * 24. + waktu * 3.1 + v.z * 9.) * .022 + cos(v.z * 19. - waktu * 2.3) * .012;
-        float riakZ = cos(v.x * 20. - waktu * 2.7 + v.y * 12.) * .018;
+        float riakX = sin(v.y * 24. + waktu * 3.2 + v.z * 9.) * .022 + cos(v.z * 19. - waktu * 2.4) * .012;
+        float riakZ = cos(v.x * 20. - waktu * 2.8 + v.y * 12.) * .018;
         v.x += riakX * clamp(dist * 1.6, .15, 1.);
         v.z += riakZ * clamp(dist * 1.6, .15, 1.);
         vW = v;
@@ -824,38 +829,38 @@ function buatKaos3D() {
       float a = atan(q.y, q.x);
       float r = length(q);
       float batas = .71
-        + .088 * sin(a * 3. + .6 + sin(waktu * .55) * .28)
-        + .062 * sin(a * 5. - 1.2 + cos(waktu * .45) * .32)
-        + .042 * cos(a * 7. + 2.1 - waktu * .32)
-        + .025 * sin(a * 11. - waktu * .65);
+        + .088 * sin(a * 3. + .6 + sin(waktu * .6) * .3)
+        + .062 * sin(a * 5. - 1.2 + cos(waktu * .48) * .34)
+        + .042 * cos(a * 7. + 2.1 - waktu * .35)
+        + .025 * sin(a * 11. - waktu * .7);
       float d = r - batas;
-      vec2 p1 = vec2(-.75 + sin(waktu * .6) * .025, .25 + cos(waktu * .5) * .02);
-      vec2 p2 = vec2(.78 + cos(waktu * .55) * .025, .20 + sin(waktu * .6) * .02);
-      vec2 p3 = vec2(.50 + sin(waktu * .45) * .018, .63 + cos(waktu * .52) * .018);
-      vec2 p4 = vec2(-.46 + cos(waktu * .5) * .018, .65 + sin(waktu * .46) * .018);
-      d = lebur2(d, length(q - p1) - (.105 + .014 * sin(waktu * 1.1)), .095);
-      d = lebur2(d, length(q - p2) - (.095 + .013 * cos(waktu * 1.05 + 1.)), .085);
-      d = lebur2(d, length(q - p3) - (.078 + .01 * sin(waktu * .95 + 2.)), .075);
-      d = lebur2(d, length(q - p4) - (.074 + .01 * cos(waktu * .9 + 3.)), .075);
+      vec2 p1 = vec2(-.75 + sin(waktu * .65) * .028, .25 + cos(waktu * .55) * .022);
+      vec2 p2 = vec2(.78 + cos(waktu * .58) * .028, .20 + sin(waktu * .62) * .022);
+      vec2 p3 = vec2(.50 + sin(waktu * .48) * .02, .63 + cos(waktu * .54) * .02);
+      vec2 p4 = vec2(-.46 + cos(waktu * .52) * .02, .65 + sin(waktu * .48) * .02);
+      d = lebur2(d, length(q - p1) - (.105 + .015 * sin(waktu * 1.15)), .095);
+      d = lebur2(d, length(q - p2) - (.095 + .014 * cos(waktu * 1.1 + 1.)), .085);
+      d = lebur2(d, length(q - p3) - (.078 + .011 * sin(waktu * 1.0 + 2.)), .075);
+      d = lebur2(d, length(q - p4) - (.074 + .011 * cos(waktu * .95 + 3.)), .075);
       return d;
     }
     float tinggiDanau(vec2 q) {
       float d = danauSDF(q);
       float tepi = clamp(-d / .15, 0., 1.);
       float kubah = sqrt(max(0., tepi * (2. - tepi))) * .095;
-      float faseTetes = fract(waktu * .32);
+      float faseTetes = fract(waktu * .34);
       float rTetes = faseTetes * 1.15;
       float rt = length(q - vec2(.03, .05));
-      float gelombangTetes = sin((rt - rTetes) * 34.) * exp(-abs(rt - rTetes) * 14.) * (1. - faseTetes) * .015 * tepi;
+      float gelombangTetes = sin((rt - rTetes) * 34.) * exp(-abs(rt - rTetes) * 14.) * (1. - faseTetes) * .016 * tepi;
       float r = length(q);
-      float riak = sin(r * 20. - waktu * 2.6) * .0055 * exp(-r * 1.2)
-                 + sin(q.x * 8.5 + q.y * 6.5 - waktu * 1.45) * .005 * tepi
-                 + cos(q.x * 13. - q.y * 10.5 + waktu * 1.15) * .0038 * tepi;
+      float riak = sin(r * 20. - waktu * 2.7) * .006 * exp(-r * 1.2)
+                 + sin(q.x * 8.5 + q.y * 6.5 - waktu * 1.5) * .0052 * tepi
+                 + cos(q.x * 13. - q.y * 10.5 + waktu * 1.2) * .004 * tepi;
       return kubah + riak + gelombangTetes;
     }
 
     void main() {
-      float Y_KOLAM = -.78;
+      float Y_KOLAM = -.80;
       // Mode 1: Dasar cairan darah kental realistis
       if (mode > .5 && mode < 1.5) {
         vec2 q = vI.xy;
@@ -870,7 +875,7 @@ function buatKaos3D() {
         vec3 N = normalize(vec3(n.x, n.y * c - n.z * s, n.y * s + n.z * c));
         vec3 L = normalize(vec3(-.52, .68, .52));
         float tebal = clamp(-d / .24, 0., 1.);
-        float arus = .5 + .5 * sin(q.x * 6.5 - q.y * 5.2 + waktu * .95 + sin(q.y * 4. - waktu * .6) * 1.2);
+        float arus = .5 + .5 * sin(q.x * 6.5 - q.y * 5.2 + waktu * 1.05 + sin(q.y * 4. - waktu * .65) * 1.2);
         vec3 merahTepi = vec3(.62, .012, .028);
         vec3 merahPekat = vec3(.11, .0, .004);
         vec3 warna = mix(merahTepi, merahPekat, tebal * .78 + arus * .22);
@@ -933,8 +938,9 @@ function buatKaos3D() {
         vec2 e = vec2(ax, p.y) - vec2(.744, .206);
         float ujung = dot(e, vec2(.779, -.627)), lintang = length(vec2(dot(e, vec2(.627, .779)), p.z));
         if (ujung > 0. && lintang < .23) discard;
-        float bawah = p.y + .66 - .032 * p.x * p.x;
-        jahit = max(garis(bawah - .034), garis(bawah - .05));
+        float bawah = p.y + .66 - .035 * p.x * p.x - .007 * sin(p.x * 13.);
+        if (bawah < 0.) discard;
+        jahit = max(garis(bawah - .042), garis(bawah - .058));
         if (lintang < .2) jahit = max(jahit, max(garis(ujung + .036), garis(ujung + .052)));
         vec2 uv = vec2(p.x / 1.2 + .5, (.83 - p.y) / 1.83);
         vec3 cetak = p.z > 0. ? texture2D(depan, uv).rgb : texture2D(belakang, vec2(1. - uv.x, uv.y)).rgb;
@@ -942,14 +948,14 @@ function buatKaos3D() {
       } else warna = dasar * (.84 + .16 * abs(sin(atan(p.x, p.z - .02) * 64.)));
 
       float a1 = p.y * 3.1 + waktu * .7;
-      lipat(p.x * 15. + sin(a1) * 2.2 + puntir * p.y * 14., vec3(15., cos(a1) * 6.8 + puntir * 14., 0.), .011 * smoothstep(.35, -.64, p.y) * badan);
+      lipat(p.x * 15. + sin(a1) * 2.2 + puntir * p.y * 14., vec3(15., cos(a1) * 6.8 + puntir * 14., 0.), .011 * smoothstep(.65, -.75, p.y) * badan);
       lipat((p.y - ax * .75) * 31. + sin(p.x * 5.) * 1.5, vec3(-23. * s + cos(p.x * 5.) * 7.5, 31., 0.),
         .008 * exp(-(ax - .42) * (ax - .42) * 22. - (p.y - .08) * (p.y - .08) * 11.));
       float a3 = p.x * 6. + p.z * 5.;
       lipat(p.y * 24. + sin(a3) * 1.8 + waktu * .5, vec3(cos(a3) * 10.8, 24., cos(a3) * 9.), .0055 * exp(-(p.y + .34) * (p.y + .34) * 18.) * badan);
       float a4 = p.z * 14. + p.y * 9. + waktu * 1.4;
-      lipat((ax * .779 - p.y * .627) * 36. + sin(a4) * 1.5, vec3(28. * s, -22.6 + cos(a4) * 13.5, cos(a4) * 21.), .0075 * w);
-      lipat(p.x * 6. - p.y * 4. + waktu * .8, vec3(6., -4., 0.), .008);
+      lipat((ax * .779 - p.y * .627) * 36. + sin(a4) * 1.5, vec3(28. * s, -22.6 + cos(a4) * 13.5, cos(a4) * 21.), .0085 * w);
+      lipat(p.x * 6. - p.y * 4. + waktu * .8, vec3(6., -4., 0.), .0085);
 
       vec3 n = normalize(vN);
       n = normalize(n - (g - n * dot(g, n)));
@@ -1158,11 +1164,26 @@ function buatKaos3D() {
   };
 }
 
-/* ===== Pemutar Lagu (menggunakan konstanta LAGU) ===== */
-const audioLagu = new Audio(LAGU), tombolLagu = $("#musikAtas"), pemicu = ["touchend", "click", "keydown"];
-let laguAda = true;
+/* ===== Pemutar Lagu (otomatis mendeteksi LAGU.mp3, lagu.mp3, LAGU, dll) ===== */
+const daftarLagu = [
+  LAGU,
+  "LAGU.mp3",
+  "lagu.mp3",
+  "LAGU",
+  "Lagu.mp3",
+  "lagu",
+  "LAGU.m4a",
+  "lagu.m4a",
+  "images/LAGU.mp3",
+  "images/lagu.mp3"
+].filter((v, i, a) => v && a.indexOf(v) === i);
+
+let idxLagu = 0, laguAda = true, inginPutar = true;
+const audioLagu = new Audio(), tombolLagu = $("#musikAtas"), pemicu = ["touchend", "click", "keydown"];
 audioLagu.loop = true;
 audioLagu.preload = "auto";
+audioLagu.src = daftarLagu[0];
+
 function tampilLagu() {
   const bunyi = laguAda && !audioLagu.paused;
   tombolLagu.setAttribute("aria-pressed", bunyi);
@@ -1170,18 +1191,42 @@ function tampilLagu() {
   document.body.classList.toggle("ada-lagu", bunyi);
 }
 const berhentiMenunggu = () => pemicu.forEach(j => removeEventListener(j, saatSentuh, true));
-const putarLagu = () => audioLagu.play().then(() => { berhentiMenunggu(); tampilLagu(); });
+const putarLagu = () => {
+  inginPutar = true;
+  return audioLagu.play().then(() => { berhentiMenunggu(); tampilLagu(); });
+};
 function saatSentuh(e) {
   if (!tombolLagu.contains(e.target)) putarLagu().catch(() => {});
 }
 audioLagu.onplay = audioLagu.onpause = tampilLagu;
-audioLagu.onerror = () => { laguAda = false; berhentiMenunggu(); audioLagu.pause(); tampilLagu(); };
+audioLagu.onerror = () => {
+  idxLagu++;
+  if (idxLagu < daftarLagu.length) {
+    audioLagu.src = daftarLagu[idxLagu];
+    audioLagu.load();
+    if (inginPutar) audioLagu.play().catch(() => {});
+    return;
+  }
+  laguAda = false;
+  berhentiMenunggu();
+  audioLagu.pause();
+  tampilLagu();
+};
 pemicu.forEach(j => addEventListener(j, saatSentuh, true));
 putarLagu().catch(() => {});
 tombolLagu.onclick = () => {
   berhentiMenunggu();
-  if (laguAda && !audioLagu.paused) return audioLagu.pause();
-  putarLagu().catch(() => beritahu(laguAda ? "Lagu belum bisa diputar. Tekan sekali lagi." : `File ${LAGU} belum ditemukan di GitHub.`));
+  if (laguAda && !audioLagu.paused) {
+    inginPutar = false;
+    return audioLagu.pause();
+  }
+  if (!laguAda) {
+    idxLagu = 0;
+    laguAda = true;
+    audioLagu.src = daftarLagu[0];
+    audioLagu.load();
+  }
+  putarLagu().catch(() => beritahu(laguAda ? "Lagu belum bisa diputar. Tekan sekali lagi." : "File lagu (LAGU.mp3 / lagu.mp3) belum ditemukan di GitHub."));
 };
 
 /* ===== Putaran kaos utama & Link Langsung Produk ===== */
