@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bima | Toko Kaos</title>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Pirata+One&family=Rubik+Wet+Paint&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Pirata+One&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#060203;--panel:#17070a;--merah:#d90416;--terang:#ff4452;--teks:#f8eeee;--redup:#bd9a9d;--garis:#4a1319;--judul:"Pirata One",Georgia,serif;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -14,16 +14,17 @@ body{font-family:Manrope,system-ui,sans-serif;line-height:1.6;color:var(--teks);
 a{color:inherit}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
-button:disabled{opacity:.35;cursor:not-allowed}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none!important;box-shadow:none!important}
 :focus-visible{outline:2px solid var(--terang);outline-offset:3px}
 h1,h2,h3,.logo{font-family:var(--judul);font-weight:400;line-height:1.1}
 h2{font-size:2.8rem;margin-bottom:16px;text-shadow:0 3px 0 #7a0009,0 0 24px #d9041699}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 #hujan{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.6}
 header,main,footer{position:relative;z-index:1}
 main{overflow-x:clip}
 .wrap{max-width:1200px;margin:auto;padding:72px 20px 0}
 header{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:20px;padding:12px 20px;background:#0a0203ee;border-bottom:4px solid #6c0007}
-#darah{position:absolute;left:0;top:100%;width:100%;height:150px;pointer-events:none}
+#darah{position:absolute;left:0;top:calc(100% - 2px);width:100%;height:140px;pointer-events:none}
 .logo{font-size:2.2rem;text-decoration:none;margin-right:auto;color:var(--terang);text-shadow:0 0 18px var(--merah)}
 nav{display:flex;gap:20px}
 nav a{text-decoration:none;color:var(--redup);transition:color .4s}
@@ -36,23 +37,18 @@ nav a:hover{color:var(--teks)}
 .utama::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:35%;background:linear-gradient(90deg,transparent,#fff6,transparent);transform:skewX(-20deg);animation:kilat 3.6s infinite}
 @keyframes kilat{55%,100%{left:140%}}
 .chip[aria-pressed=true]{background:var(--merah);border-color:var(--terang)}
+#lampu[aria-pressed=true]{background:#f8eeee;color:#180406;border-color:#fff;box-shadow:0 0 22px #ffffff77}
 .baris{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .hero{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:20px;padding-top:36px}
-h1{perspective:700px;font:400 clamp(4.5rem,8vw,7.5rem)/1.2 "Rubik Wet Paint",Impact,"Arial Black",sans-serif}
-.nama3d{display:inline-grid;transform-style:preserve-3d;transform:rotateX(8deg) rotateY(-24deg);animation:putarNama 8s ease-in-out infinite}
-.nama3d b{grid-area:1/1;font-weight:400;color:var(--c);transform:translateZ(var(--z))}
-.nama3d b:last-child{color:#ff1a2e;text-shadow:0 0 28px #d90416}
-@keyframes putarNama{0%{transform:rotateX(8deg) rotateY(-30deg)}32%{transform:rotateX(-8deg) rotateY(30deg)}62%{transform:rotateX(8deg) rotateY(-30deg);animation-timing-function:cubic-bezier(.45,0,1,1)}86%{transform:rotateX(0deg) rotateY(90deg)}86.01%{transform:rotateX(0deg) rotateY(-90deg);animation-timing-function:cubic-bezier(0,0,.4,1)}100%{transform:rotateX(8deg) rotateY(-30deg)}}
-/* sampai sisi samping lalu lompat ke sisi seberang, jadi namanya tidak pernah terbaca terbalik */
 .panggung{position:relative;width:min(100%,540px,max(340px,calc(100vh - 250px)));aspect-ratio:1;margin:auto;touch-action:pan-y;cursor:grab;user-select:none}
 .panggung:active{cursor:grabbing}
-.panggung::before{content:"";position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle,#e3061877,#7d000b33 45%,transparent 70%);animation:detak 2.4s ease-in-out infinite}
-.panggung::after{content:"";position:absolute;left:22%;right:22%;bottom:0;height:26px;border-radius:50%;background:radial-gradient(closest-side,#ff1729aa,transparent)}
+.panggung::before{content:"";position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle,#e3061877,#7d000b33 45%,transparent 70%);animation:detak 2.4s ease-in-out infinite;transition:background .4s}
+.panggung.studio::before{background:radial-gradient(circle,#ffffff55,#d8e2ff22 48%,transparent 72%)}
 @keyframes detak{12%{transform:scale(1.07)}24%{transform:scale(1)}36%{transform:scale(1.05)}55%{transform:scale(1)}}
 .panggung canvas,.panggung img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}
 .panggung img{filter:drop-shadow(0 0 3px #ff4452)}
+.panggung.studio img{filter:drop-shadow(0 10px 22px #ffffff44)}
 .tengah{justify-content:center;text-align:center;margin-top:10px}
-@keyframes geser{to{transform:translateX(-50%)}}
 input{width:100%;background:#0a0304;border:1px solid var(--garis);border-radius:8px;padding:11px 13px}
 #cari{max-width:320px;margin-bottom:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px;margin-top:24px}
@@ -64,6 +60,11 @@ input{width:100%;background:#0a0304;border:1px solid var(--garis);border-radius:
 @keyframes apung{0%,100%{transform:translateY(4px) rotate(-.8deg)}50%{transform:translateY(-8px) rotate(.8deg)}}
 .foto img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 2px #ff6b75) drop-shadow(0 14px 24px #d9041677);transition:scale .9s cubic-bezier(.22,1,.36,1)}
 .foto:hover img{scale:1.08}
+.kartu.habis .foto img{filter:grayscale(.6) contrast(.95) drop-shadow(0 10px 18px #000a);opacity:.78}
+.status{position:absolute;top:16px;left:16px;z-index:2;padding:5px 11px;border-radius:99px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--garis);background:#0a0304dd}
+.status.ready{border-color:#ff445288;color:#ffd6d9;background:#3a050bdd}
+.status.preorder{border-color:#f59e0b88;color:#fde68a;background:#331d05dd}
+.status.soldout{border-color:#6b5b5d;color:#b8a5a7;background:#181011ee}
 .suka{position:absolute;top:14px;right:14px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid var(--garis);background:#0a0304;color:#6e4a4e;font-size:1.2rem}
 .suka[aria-pressed=true]{color:var(--terang);animation:pop .4s}
 @keyframes pop{50%{scale:1.35}}
@@ -81,6 +82,18 @@ summary{cursor:pointer;font-weight:700}
 details p{color:var(--redup);margin-top:6px}
 .formulir{display:grid;gap:12px;max-width:460px}
 label{display:grid;gap:4px;font-weight:700;font-size:.9rem}
+.ukuran-grid{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:24px;align-items:start}
+.hasil-ukuran{padding:20px;border:1px solid var(--garis);border-radius:16px;background:linear-gradient(#1d080bee,#0b0304ee)}
+.hasil-ukuran h3{font-size:1.8rem;margin-bottom:4px;color:var(--terang)}
+.rekom-box{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.rekom-item{padding:12px;border:1px solid var(--garis);border-radius:12px;background:#0a0304cc}
+.rekom-item small{display:block;color:var(--redup);font-size:.78rem}
+.rekom-item strong{font-size:1.6rem;color:var(--teks);font-weight:800;line-height:1.2}
+.rekom-item span{display:block;font-size:.82rem;color:var(--terang);margin-top:2px}
+.tabel-ukuran{width:100%;border-collapse:collapse;margin-top:12px;font-size:.85rem;text-align:center}
+.tabel-ukuran th,.tabel-ukuran td{padding:7px 8px;border-bottom:1px solid var(--garis)}
+.tabel-ukuran th{color:var(--redup);font-weight:700}
+.tabel-ukuran tr.aktif{background:#d9041633;color:#fff;font-weight:700}
 footer{text-align:center;color:var(--redup);font-size:.85rem;padding:56px 20px 100px;max-width:640px;margin:auto}
 .melayang{position:fixed;bottom:16px;z-index:8;height:52px;border-radius:99px;border:0;display:grid;place-items:center;font-weight:800;text-decoration:none}
 .atas{right:16px;width:52px;background:var(--merah)}
@@ -109,27 +122,18 @@ dialog::backdrop{background:#000d}
 @keyframes nada{from{transform:translateY(2px) rotate(-12deg)}to{transform:translateY(-2px) rotate(12deg) scale(1.2)}}
 header .btn{white-space:nowrap}
 .ada-lagu .panggung::before{animation-duration:.9s}
-#pembuka{position:fixed;inset:0;z-index:100;overflow:hidden;background:#050001;cursor:pointer}
-#pembuka canvas{position:absolute;inset:0;width:100%;height:100%}
-#pembuka.keluar{opacity:0;transition:opacity .45s}
-#pembuka.polos{display:grid;place-items:center;font:5rem "Rubik Wet Paint",Impact,sans-serif;color:#e30618;text-shadow:0 0 30px #d90416}
 .judul{position:relative;display:grid;place-items:center;min-height:330px;margin-bottom:12px}
-.judul h1{position:relative;z-index:1}
-#tengkorak{position:absolute;top:-10px;bottom:-14px;left:-64px;right:-64px;width:calc(100% + 128px);height:calc(100% + 24px);pointer-events:none;filter:drop-shadow(0 10px 14px #000c)}
+#tengkorak{position:absolute;top:-10px;bottom:-14px;left:-48px;right:-48px;width:calc(100% + 96px);height:calc(100% + 24px);pointer-events:none;filter:drop-shadow(0 10px 14px #000c)}
 .hero>div:first-child>.baris{justify-content:center}
-@media(max-width:760px){nav{display:none}.logo{margin-right:auto}.hero{display:flex;flex-direction:column;text-align:center;padding-top:28px}.hero>div:first-child{display:contents}.hero>div:last-child{order:1;width:100%}.hero>div:first-child>.baris{order:2}#darah{height:110px}header{gap:10px;padding-inline:14px}.hero .baris{justify-content:center}h1{font-size:min(4.8rem,19.5vw)}.judul{align-self:stretch;min-height:210px;margin-bottom:6px}#tengkorak{left:-12px;right:-12px;width:calc(100% + 24px)}.panggung{width:100%;max-width:440px}}
+@media(max-width:820px){.ukuran-grid{grid-template-columns:1fr}}
+@media(max-width:760px){nav{display:none}.logo{margin-right:auto}.hero{display:flex;flex-direction:column;text-align:center;padding-top:28px}.hero>div:first-child{display:contents}.hero>div:last-child{order:1;width:100%}.hero>div:first-child>.baris{order:2}#darah{height:105px}header{gap:10px;padding-inline:14px}.hero .baris{justify-content:center}.judul{align-self:stretch;min-height:220px;margin-bottom:6px}#tengkorak{left:-12px;right:-12px;width:calc(100% + 24px)}.panggung{width:100%;max-width:440px}}
 .tanpa-efek #hujan,.tanpa-efek #darah,.tanpa-efek .noda{display:none}
 @media(max-width:360px){header{gap:8px;padding-inline:10px}.logo{font-size:1.8rem}#buka{padding-inline:10px}}
-.tanpa-efek .nama3d,.tanpa-efek .panggung::before{animation:none}
+.tanpa-efek .panggung::before{animation:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#hujan,#darah{display:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div id="pembuka" aria-hidden="true">
-  <canvas id="darahIntro"></canvas>
-  <canvas id="uangIntro"></canvas>
-</div>
-<script>setTimeout(() => { const p = document.getElementById("pembuka"); if (!p) return; try { tutupIntro(); } catch { p.remove(); document.documentElement.style.overflow = ""; document.querySelectorAll("[inert]").forEach(e => e.inert = false); } }, 14000);</script>
 <canvas id="hujan" aria-hidden="true"></canvas>
 
 <header>
@@ -145,7 +149,7 @@ header .btn{white-space:nowrap}
     <div>
       <div class="judul">
         <canvas id="tengkorak" aria-hidden="true"></canvas>
-        <h1 aria-label="Bima"></h1>
+        <h1 class="sr-only">Bima | Toko Kaos</h1>
       </div>
       <div class="baris">
         <a class="btn utama" href="#koleksi">Lihat koleksi</a>
@@ -161,6 +165,7 @@ header .btn{white-space:nowrap}
         <button class="chip" id="putar">Putar</button>
         <button class="chip" id="belakang">Belakang</button>
         <button class="chip" id="jeda" aria-pressed="false">Jeda</button>
+        <button class="chip" id="lampu" aria-pressed="false">Lampu Studio</button>
         <button class="btn utama" id="pesanIni">Pesan kaos ini</button>
       </div>
     </div>
@@ -171,6 +176,7 @@ header .btn{white-space:nowrap}
     <input type="search" id="cari" placeholder="Cari nama kaos" aria-label="Cari nama kaos">
     <div class="baris">
       <button class="chip" data-saring="semua" aria-pressed="true">Semua</button>
+      <button class="chip" data-saring="ready" aria-pressed="false">Ready Stock</button>
       <button class="chip" data-saring="hitam" aria-pressed="false">Hitam</button>
       <button class="chip" data-saring="putih" aria-pressed="false">Putih</button>
       <button class="chip" data-saring="suka" aria-pressed="false">Favorit</button>
@@ -181,12 +187,35 @@ header .btn{white-space:nowrap}
 
   <section class="wrap" id="ukuran">
     <h2>Bantuan ukuran</h2>
-    <p>Isi tinggi dan berat badan. Admin akan menyarankan ukuran lewat WhatsApp.</p><br>
-    <form class="formulir" id="formUkuran">
-      <label>Tinggi badan (cm)<input type="number" name="tinggi" min="80" max="230" required></label>
-      <label>Berat badan (kg)<input type="number" name="berat" min="20" max="250" required></label>
-      <button class="btn utama">Tanya ukuran</button>
-    </form>
+    <p>Isi tinggi dan berat badan untuk melihat rekomendasi ukuran otomatis, atau konfirmasi langsung ke admin.</p><br>
+    <div class="ukuran-grid">
+      <form class="formulir" id="formUkuran">
+        <label>Tinggi badan (cm)<input type="number" name="tinggi" min="80" max="230" placeholder="Contoh: 172" required></label>
+        <label>Berat badan (kg)<input type="number" name="berat" min="20" max="250" placeholder="Contoh: 66" required></label>
+        <button class="btn utama">Hitung rekomendasi ukuran</button>
+      </form>
+      <div class="hasil-ukuran" id="hasilUkuran">
+        <h3>Panduan Ukuran Kaos</h3>
+        <p id="teksRekom" style="color:var(--redup)">Masukkan tinggi dan berat badan di samping untuk rekomendasi otomatis.</p>
+        <div class="rekom-box" id="boxRekom" hidden>
+          <div class="rekom-item">
+            <small>Pas di badan (Regular)</small>
+            <strong id="ukPas">-</strong>
+            <span id="dimPas">-</span>
+          </div>
+          <div class="rekom-item">
+            <small>Gaya Oversize</small>
+            <strong id="ukOver">-</strong>
+            <span id="dimOver">-</span>
+          </div>
+        </div>
+        <table class="tabel-ukuran" aria-label="Tabel ukuran kaos">
+          <thead><tr><th>Ukuran</th><th>Lebar Dada</th><th>Panjang</th></tr></thead>
+          <tbody id="bodyTabelUkuran"></tbody>
+        </table>
+        <button class="btn" id="kirimUkuranWA" style="width:100%;margin-top:14px">Tanya ukuran lewat WhatsApp</button>
+      </div>
+    </div>
   </section>
 
   <section class="wrap">
@@ -202,7 +231,7 @@ header .btn{white-space:nowrap}
     <h2>Tanya jawab</h2>
     <details><summary>Berapa ongkos kirimnya?</summary><p>Ongkos kirim dihitung sesuai alamat dan dikonfirmasi admin lewat WhatsApp.</p></details>
     <details><summary>Bagaimana cara membayar?</summary><p>Admin akan memberi tahu cara pembayaran setelah pesanan dikonfirmasi.</p></details>
-    <details><summary>Apakah stok tersedia?</summary><p>Tanyakan kepada admin. Stok dikonfirmasi sebelum kamu membayar.</p></details>
+    <details><summary>Apakah stok tersedia?</summary><p>Lihat lencana status di setiap kartu produk. Stok dipastikan kembali oleh admin sebelum kamu membayar.</p></details>
   </section>
 </main>
 
@@ -237,17 +266,18 @@ header .btn{white-space:nowrap}
 /* ===== EDIT DI SINI ===== */
 const WA = "6288989621608";
 // harga: isi angka tanpa titik, contoh 150000. null = tanya admin.
+// status: "ready" (tersedia), "preorder" (pre-order), atau "soldout" (habis).
 // badan & cetak: posisi pada foto (skala 1000) untuk menempel desain ke kaos 3D.
 const PRODUK = [
-  { id:"psykotic", nama:"Osamason Psykotic", warna:"hitam", harga:null, ukuran:["S","M","L","XL","XXL"],
+  { id:"psykotic", nama:"Osamason Psykotic", warna:"hitam", status:"ready", harga:null, ukuran:["S","M","L","XL","XXL"],
     depan:"psykotic-depan.webp", belakang:"psykotic-belakang.webp",
     info:"Kaos hitam. Cover Psykotic di depan dan daftar 17 lagu di belakang.",
     d3:{ depan:{badan:[168,64,842], cetak:[238,240,752,752]}, belakang:{badan:[164,64,842], cetak:[380,168,625,840]} } },
-  { id:"oway", nama:"Oway", warna:"putih", harga:null, ukuran:["S","M","L","XL","XXL"],
+  { id:"oway", nama:"Oway", warna:"putih", status:"preorder", harga:null, ukuran:["S","M","L","XL","XXL"],
     depan:"oway-putih.webp", belakang:null,
     info:"Kaos putih. Ilustrasi tembok bata dengan tulisan Rolling Loud 2026.",
     d3:{ depan:{badan:[210,60,798], cetak:[218,196,792,850]} } },
-  { id:"tezzus", nama:"Tezzus Khrist", warna:"hitam", harga:null, ukuran:["S","M","L","XL","XXL"],
+  { id:"tezzus", nama:"Tezzus Khrist", warna:"hitam", status:"soldout", harga:null, ukuran:["S","M","L","XL","XXL"],
     depan:"tezzus-depan.webp", belakang:"tezzus-belakang.webp",
     info:"Kaos hitam. Tulisan merah di depan dan lukisan besar di belakang.",
     d3:{ depan:{badan:[180,40,814], cetak:[305,285,695,490]}, belakang:{badan:[180,40,822], cetak:[245,170,765,725]} } }
@@ -255,6 +285,12 @@ const PRODUK = [
 // Lagumu: upload file mp3 ke GitHub dengan nama persis seperti di bawah ini.
 const LAGU = "lagu.mp3";
 /* ===== BATAS EDIT ===== */
+
+const STATUS_INFO = {
+  ready: { teks: "Ready Stock", kelas: "ready" },
+  preorder: { teks: "Pre-Order", kelas: "preorder" },
+  soldout: { teks: "Sold Out", kelas: "soldout" }
+};
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -297,36 +333,20 @@ $("#salin").onclick = async () => {
   catch { beritahu("Nomor WA: 088989621608"); }
 };
 
-/* ===== Efek: hujan dolar dan darah ===== */
-const efekAktif = !tenang; // efek hanya mati kalau HP diatur "kurangi gerakan"
+/* ===== Efek: hujan darah ===== */
+const efekAktif = !tenang;
 const hujan = $("#hujan"), x2 = hujan.getContext("2d");
 let benda = [], lebar, tinggi;
-const buatUang = ekstra => ({ jenis: "uang", ekstra, x: acak(0, lebar), y: ekstra ? acak(-tinggi, -30) : acak(-40, tinggi),
-  v: ekstra ? acak(4, 8) : acak(.5, 1.3), u: acak(.6, 1.15), f: acak(0, 6.3), r: acak(-.6, .6) });
-const buatTetes = () => ({ jenis: "darah", x: acak(0, lebar), y: acak(-tinggi, 0), v: acak(4, 8), u: acak(.7, 1.5) });
+const buatTetes = () => ({ x: acak(0, lebar), y: acak(-tinggi, 0), v: acak(4, 8), u: acak(.7, 1.5) });
 function aturHujan() {
   const lebarLama = lebar;
   lebar = hujan.width = innerWidth;
   tinggi = hujan.height = innerHeight;
-  if (lebar === lebarLama) return; // di HP, tinggi layar berubah saat digulir
+  if (lebar === lebarLama) return;
   const kecil = lebar < 700;
-  benda = [...Array.from({ length: kecil ? 4 : 9 }, () => buatUang(false)), ...Array.from({ length: kecil ? 4 : 9 }, buatTetes)];
+  benda = Array.from({ length: kecil ? 5 : 11 }, buatTetes);
   aturTetesan();
 }
-function gambarUang(b, w, g = x2) {
-  g.save();
-  g.translate(b.x + Math.sin(w / 900 + b.f) * 24, b.y);
-  g.rotate(b.r + Math.sin(w / 700 + b.f) * .35);
-  g.scale(b.u * (.35 + .65 * Math.abs(Math.cos(w / 600 + b.f))), b.u);
-  g.fillStyle = "#3d0409"; g.fillRect(-32, -16, 64, 32);
-  g.strokeStyle = "#ff3645"; g.lineWidth = 1.5;
-  g.strokeRect(-32, -16, 64, 32); g.strokeRect(-27, -11, 54, 22);
-  g.beginPath(); g.arc(0, 0, 9, 0, 6.3); g.stroke();
-  g.fillStyle = "#ff7a84"; g.font = "bold 15px Georgia"; g.textAlign = "center"; g.textBaseline = "middle";
-  g.fillText("$", 0, 1);
-  g.restore();
-}
-// gambar satu tetes darah mengilap, dipakai berulang
 const gambarTetes = (() => {
   const c = document.createElement("canvas");
   c.width = 32; c.height = 80;
@@ -342,55 +362,51 @@ const gambarTetes = (() => {
 function gerakHujan(w, dt) {
   if (!efekAktif) return;
   x2.clearRect(0, 0, lebar, tinggi);
-  benda = benda.filter(b => {
+  for (const b of benda) {
     b.y += b.v * dt;
     if (b.y > tinggi + 40) {
-      if (b.ekstra) return false;
       b.y = -40; b.x = acak(0, lebar);
     }
-    if (b.jenis === "uang") gambarUang(b, w);
-    else x2.drawImage(gambarTetes, b.x, b.y, 8 * b.u, 20 * b.u);
-    return true;
-  });
-  gambarLelehan(w, dt);
-}
-function hujanUang() {
-  if (!efekAktif) return;
-  for (let n = 0; n < 12 && benda.length < 40; n++) benda.push(buatUang(true));
+    x2.drawImage(gambarTetes, b.x, b.y, 8 * b.u, 20 * b.u);
+  }
+  gambarLelehan(dt);
 }
 
 /* Darah cair yang meleleh dari bagian atas */
-let tetesan = [], pendek = 1, gambarAkhir = 0;
+let tetesan = [], pendek = 1;
 function aturTetesan() {
   const n = innerWidth < 700 ? 7 : 14;
   tetesan = Array.from({ length: n }, (_, i) => ({
-    f: (i + acak(.15, .85)) / n, r: acak(3.4, 6.4), maks: acak(26, innerWidth < 700 ? 62 : 100), panjang: acak(8, 30), jatuh: 0, v: 0
+    f: (i + acak(.15, .85)) / n, r: acak(3.4, 6.0), maks: acak(28, innerWidth < 700 ? 64 : 102), panjang: acak(12, 32), jatuh: 0, v: 0
   }));
 }
 const lelehan = (() => {
-  const kanvas = $("#darah"), gl = kanvas.getContext("webgl");
+  const kanvas = $("#darah"), gl = kanvas.getContext("webgl", { alpha: true, premultipliedAlpha: true });
   if (!gl) return null;
   const vs = "attribute vec2 p; void main() { gl_Position = vec4(p, 0., 1.); }";
   const fs = `
     precision mediump float;
-    uniform float skala, alas;
+    uniform float skala, alas, susut;
     uniform vec4 t[14];
     float lebur(float a, float b, float k) { float h = max(k - abs(a - b), 0.) / k; return min(a, b) - h * h * k * .25; }
     float bentuk(vec2 p) {
-      float d = p.y - (7. + 2.6 * sin(p.x * .047) + 1.8 * sin(p.x * .113 + 1.7) + 1.1 * sin(p.x * .29));
+      float d = p.y - (6. + 2.2 * sin(p.x * .047) + 1.5 * sin(p.x * .113 + 1.7) + .9 * sin(p.x * .29));
+      float kLebur = mix(7.5, 10.5, susut);
       for (int i = 0; i < 14; i++) {
         vec4 a = t[i];
-        float x = p.x - a.x - 1.5 * sin(p.y * .07 + a.x);
-        if (a.z <= 0. || abs(x) > 30.) continue;
-        float k = clamp(p.y / max(a.y, 1.), 0., 1.);
-        float tebal = a.z * mix(mix(1.25, .4, smoothstep(0., .5, k)), .66, smoothstep(.7, 1., k));
-        float alir = length(vec2(x, p.y - clamp(p.y, -10., a.y))) - tebal;
-        float ujung = length(vec2(x, (p.y - a.y) * .82)) - a.z;
-        d = lebur(d, lebur(alir, ujung, 5.), 11.);
+        float x = p.x - a.x - 1.3 * sin(p.y * .07 + a.x) * susut;
+        if (a.z <= 0. || abs(x) > 28.) continue;
+        float r = a.z * mix(.76, 1., susut);
+        float y = max(a.y, r * 1.35);
+        float k = clamp(p.y / y, 0., 1.);
+        float tebal = r * mix(mix(1.2, .44, smoothstep(0., .5, k)), .68, smoothstep(.7, 1., k));
+        float alir = length(vec2(x, p.y - clamp(p.y, -8., y))) - tebal;
+        float ujung = length(vec2(x, (p.y - y) * .84)) - r;
+        d = lebur(d, lebur(alir, ujung, r * .9), kLebur);
         if (a.w > 0.) {
           vec2 q = vec2(x, p.y - a.w);
-          if (q.y < 0.) q.y *= .5;
-          d = lebur(d, length(q) - a.z * .76, 9.);
+          if (q.y < 0.) q.y *= .52;
+          d = lebur(d, length(q) - r * .76, 8.5);
         }
       }
       return d;
@@ -425,36 +441,41 @@ const lelehan = (() => {
   gl.enableVertexAttribArray(0);
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   const uSkala = gl.getUniformLocation(program, "skala"), uAlas = gl.getUniformLocation(program, "alas");
+  const uSusut = gl.getUniformLocation(program, "susut");
   const uT = gl.getUniformLocation(program, "t"), data = new Float32Array(56);
+  gl.clearColor(0, 0, 0, 0);
   return () => {
-    const skala = Math.min(devicePixelRatio, 1.25), L = kanvas.clientWidth, T = kanvas.clientHeight;
+    const skala = Math.min(devicePixelRatio, 1.5), L = kanvas.clientWidth, T = kanvas.clientHeight;
+    if (!L || !T) return;
     if (kanvas.width !== Math.round(L * skala) || kanvas.height !== Math.round(T * skala)) {
       kanvas.width = Math.round(L * skala); kanvas.height = Math.round(T * skala);
     }
     gl.viewport(0, 0, kanvas.width, kanvas.height);
+    gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(uSkala, skala);
     gl.uniform1f(uAlas, kanvas.height);
+    gl.uniform1f(uSusut, (pendek - .52) / .48);
     data.fill(0);
-    tetesan.forEach((t, i) => data.set([t.f * L, t.panjang * pendek, t.r, pendek > .8 ? t.jatuh : 0], i * 4));
+    tetesan.forEach((t, i) => data.set([t.f * L, t.panjang * pendek, t.r, t.jatuh], i * 4));
     gl.uniform4fv(uT, data);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 })();
-function gambarLelehan(w, dt) {
+function gambarLelehan(dt) {
   const dasar = $("#darah").clientHeight;
-  pendek += ((scrollY > 220 ? .3 : 1) - pendek) * Math.min(.08 * dt, 1); // memendek saat digulir agar tidak menutupi
+  pendek += ((scrollY > 180 ? .52 : 1) - pendek) * Math.min(.09 * dt, 1);
   for (const t of tetesan) {
-    if (t.panjang < t.maks) t.panjang += ((t.maks - t.panjang) * .003 + .035) * dt; // meleleh pelan
-    else if (!t.jatuh) { // ujungnya lepas menjadi tetesan
-      t.jatuh = t.panjang + 2; t.v = .5;
-      t.panjang *= .7; t.maks = acak(26, innerWidth < 700 ? 62 : 100);
+    if (t.panjang < t.maks) t.panjang += ((t.maks - t.panjang) * .003 + .035) * dt;
+    else if (!t.jatuh && pendek > .85) {
+      t.jatuh = t.panjang * pendek + 2; t.v = .5;
+      t.panjang *= .7; t.maks = acak(28, innerWidth < 700 ? 64 : 102);
     }
     if (t.jatuh) {
       t.v += .15 * dt; t.jatuh += t.v * dt;
       if (t.jatuh > dasar + 24) t.jatuh = 0;
     }
   }
-  if (lelehan && w - gambarAkhir > 30) { gambarAkhir = w; lelehan(); } // cukup 30 kali per detik
+  if (lelehan) lelehan();
 }
 
 /* Noda dan percikan darah */
@@ -473,7 +494,7 @@ function buatNoda(ukuran) {
     inti.quadraticCurveTo(p[0], p[1], (p[0] + q[0]) / 2, (p[1] + q[1]) / 2);
   });
   bagian.push(inti);
-  for (let n = 0; n < 13; n++) { // semburan memanjang
+  for (let n = 0; n < 13; n++) {
     const a = acak(0, 6.283), j = R * acak(1.5, 3), l = R * acak(.08, .2), C = Math.cos(a), S = Math.sin(a), p = new Path2D();
     p.moveTo(m + C * R * .6 - S * l, m + S * R * .6 + C * l);
     p.quadraticCurveTo(m + C * R * 1.2, m + S * R * 1.2, m + C * j, m + S * j);
@@ -481,11 +502,11 @@ function buatNoda(ukuran) {
     bagian.push(p);
     bulat(m + C * j, m + S * j, l * .75, l * .5, a);
   }
-  for (let n = 0; n < 70; n++) { // bintik-bintik
+  for (let n = 0; n < 70; n++) {
     const a = acak(0, 6.283), j = R * (1.1 + Math.random() ** 2 * 2.5), r = acak(.6, R * .13) * (1.1 - j / R / 4);
     bulat(m + Math.cos(a) * j, m + Math.sin(a) * j, r * acak(1, 2), r, a);
   }
-  for (let n = 0; n < 3; n++) { // lelehan ke bawah
+  for (let n = 0; n < 3; n++) {
     const x = m + acak(-R * .7, R * .7), y = m + R * acak(1.5, 2.8), l = acak(2, 4), p = new Path2D();
     p.rect(x - l / 2, m, l, y - m);
     bagian.push(p);
@@ -529,13 +550,12 @@ addEventListener("resize", aturHujan);
 aturHujan();
 document.body.classList.toggle("tanpa-efek", !efekAktif);
 
-/* ===== Kaos 3D ===== */
+/* ===== Kaos 3D + Danau Darah Kental 3D ===== */
 const jepit = (x, a, b) => Math.max(a, Math.min(b, x));
 const lunak = (a, b, x) => { const t = jepit((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const lebur = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * .25; };
 const lengkung = (a, b, c, d, t) => .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
 
-// profil badan: [tinggi, setengah lebar, setengah tebal]
 const PROFIL = [[-1.15, .58, .23], [-.97, .585, .235], [-.6, .54, .228], [-.2, .525, .245], [.15, .545, .265], [.42, .565, .25], [.62, .56, .215], [.9, .52, .18]];
 function jarakBadan(x, y, z) {
   const ax = Math.abs(x);
@@ -548,10 +568,9 @@ function jarakBadan(x, y, z) {
   const u = ax / a, v = Math.abs(z) / b, un = u * u * Math.sqrt(u), vn = v * v * Math.sqrt(v), q = (un + vn) ** .4;
   const d = q < .3 ? -.15 : (q - 1) * q * Math.sqrt(q) / Math.hypot(u ? un / u / a : 0, v ? vn / v / b : 0);
   const s = Math.max(0, ax - .18);
-  const bahu = y - (.805 - .5 * s * s / (s + .08)); // garis bahu yang melandai
+  const bahu = y - (.805 - .5 * s * s / (s + .08));
   return Math.max(-lebur(-d, -bahu, .13), -.79 - y);
 }
-// lengan menggantung dari bahu, menyempit ke ujung
 function jarakLengan(x, y, z) {
   const ax = Math.abs(x), t = jepit(((ax - .44) * .46 + (y - .45) * -.37) / .3485, 0, .86), s = Math.min(t, 1);
   const cx = .44 + .46 * t, cy = .45 - .37 * t + .03 * Math.sin(Math.PI * s);
@@ -560,12 +579,11 @@ function jarakLengan(x, y, z) {
 function jarakKaos(x, y, z) {
   const ax = Math.abs(x);
   let d = lebur(jarakBadan(x, y, z), jarakLengan(x, y, z), .09);
-  d += .012 * Math.sin(x * 13 + 2.2 * Math.sin(y * 3.3)) * lunak(.35, -.8, y); // lipatan jatuh
-  d += .006 * Math.sin((y - ax * .8) * 27) * Math.exp(-((ax - .45) ** 2 * 20 + (y - .12) ** 2 * 14)); // kerut ketiak
+  d += .012 * Math.sin(x * 13 + 2.2 * Math.sin(y * 3.3)) * lunak(.35, -.8, y);
+  d += .006 * Math.sin((y - ax * .8) * 27) * Math.exp(-((ax - .45) ** 2 * 20 + (y - .12) ** 2 * 14));
   return d;
 }
 
-// mengubah rumus bentuk menjadi jaring segitiga yang menyatu tanpa sambungan
 function buatJaring() {
   const h = .021, asal = [-.98, -.84, -.37], nx = 95, ny = 85, nz = 36;
   const nilai = new Float32Array(nx * ny * nz), simpul = new Int32Array(nx * ny * nz).fill(-1);
@@ -602,13 +620,12 @@ function buatJaring() {
     const g = [0, 1, 2].map(s => jarakKaos(...p.map((v, i) => i === s ? v + e : v)) - jarakKaos(...p.map((v, i) => i === s ? v - e : v)));
     const panjang = Math.hypot(...g) || 1, n = g.map(v => v / panjang);
     const d = jepit(jarakKaos(...p), -.01, .01), q = p.map((v, s) => v - n[s] * d);
-    let tutup = 0; // bayangan halus di ketiak dan cekungan
+    let tutup = 0;
     for (const j of [.04, .1, .2]) tutup += jepit(1 - jarakKaos(...q.map((v, s) => v + n[s] * j)) / j, 0, 1);
     const [x, y, z] = q, lengan = jepit((jarakBadan(x, y, z) - jarakLengan(x, y, z)) / .09 + .5, 0, 1)
-      * lunak(0, 1, ((Math.abs(x) - .44) * .46 + (y - .45) * -.37) / .3485);
+- lunak(0, 1, ((Math.abs(x) - .44) * .46 + (y - .45) * -.37) / .3485);
     data.push(...q, ...n, 0, lengan * Math.sign(x), 1 - .17 * tutup);
   }
-  // kerah mengikuti tepi lubang leher
   const awal = titik.length, nu = 96, nv = 10;
   for (let i = 0; i <= nu; i++) {
     const a = i / nu * Math.PI * 2, x = .204 * Math.cos(a), z = .02 + .153 * Math.sin(a);
@@ -630,7 +647,7 @@ function buatJaring() {
       segitiga.push(...(arah < 0 ? t.reverse() : t));
     }
   }
-  const pusat = data.length / 9; // sekat gelap di tengah badan
+  const pusat = data.length / 9;
   for (let i = 0; i <= 32; i++) {
     const a = i / 32 * Math.PI * 2, r = i < 32 ? 1 : 0;
     data.push(0, .17 + Math.sin(a) * .44 * r, Math.cos(a) * .19 * r, 1, 0, 0, 3, 0, 1);
@@ -639,22 +656,50 @@ function buatJaring() {
   return { data: new Float32Array(data), indeks: new Uint16Array(segitiga) };
 }
 
+function buatJaringDanau() {
+  const nx = 44, nz = 44, data = [], indeks = [];
+  for (let j = 0; j <= nz; j++) {
+    const tz = (j / nz) * 2 - 1;
+    for (let i = 0; i <= nx; i++) {
+      const tx = (i / nx) * 2 - 1;
+      data.push(tx * .9, -.68, tz * .64, 0, 1, 0, tx, tz, 1);
+    }
+  }
+  for (let j = 0; j < nz; j++) {
+    for (let i = 0; i < nx; i++) {
+      const a = j * (nx + 1) + i, b = a + 1, c = a + nx + 1, d = c + 1;
+      indeks.push(a, c, b, b, c, d);
+    }
+  }
+  return { data: new Float32Array(data), indeks: new Uint16Array(indeks) };
+}
+
 function buatKaos3D() {
   const kanvas = document.createElement("canvas");
-  const gl = kanvas.getContext("webgl", { premultipliedAlpha: false });
+  const gl = kanvas.getContext("webgl", { premultipliedAlpha: true });
   if (!gl) return null;
 
   const vs = `
     attribute vec3 p, nor, info;
-    uniform mediump float sudut, miring, waktu, puntir, goyang;
+    uniform mediump float sudut, miring, waktu, puntir, goyang, mode;
     uniform mediump vec2 angkat;
     varying vec3 vP, vN, vI;
     vec3 putarY(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(v.x * c + v.z * s, v.y, v.z * c - v.x * s); }
     vec3 putarZ(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(v.x * c - v.y * s, v.x * s + v.y * c, v.z); }
     void main() {
+      if (mode > .5) {
+        vec3 q = p;
+        float tilt = miring + .2;
+        float c = cos(tilt), s = sin(tilt);
+        vec3 v = vec3(q.x, q.y * c - q.z * s, q.y * s + q.z * c);
+        v.y += sin(waktu * .9) * .005;
+        vP = p; vN = nor; vI = info;
+        gl_Position = vec4(v.x, v.y - .05, -v.z * .3, 1. - v.z / 4.5);
+        return;
+      }
       vec3 q = p, n = nor;
       float w = abs(info.y), sisi = sign(info.y);
-      if (w > 0.) { // lengan mengayun dari bahu, makin ke ujung makin lentur
+      if (w > 0.) {
         vec3 bahu = vec3(.44 * sisi, .47, 0.);
         float a = (sisi > 0. ? angkat.x : angkat.y) * sisi * w, b = -puntir * 1.2 * w;
         q = bahu + putarY(putarZ(q - bahu, a), b);
@@ -662,7 +707,7 @@ function buatKaos3D() {
         q.z += sin(waktu * 2.1 + w * 4. + sisi * 2.) * .024 * w * w;
         q.y += sin(waktu * 2.7 + p.z * 9. + sisi) * .01 * w * w;
       }
-      float f = smoothstep(.55, -.7, p.y), badan = 1. - w; // bagian bawah tertinggal saat berputar
+      float f = smoothstep(.55, -.7, p.y), badan = 1. - w;
       float t = -puntir * f * 1.3 * badan;
       q = putarY(q, t); n = putarY(n, t);
       q.x += goyang * f * f + sin(waktu * 1.1 + p.y * 3.) * .012 * f;
@@ -673,19 +718,73 @@ function buatKaos3D() {
       v = vec3(v.x, v.y * c - v.z * s, v.y * s + v.z * c);
       v.y += sin(waktu * .9) * .022;
       vP = p; vN = n; vI = info;
-      gl_Position = vec4(v.x, v.y - .1, -v.z * .3, 1. - v.z / 4.5);
+      gl_Position = vec4(v.x, v.y - .05, -v.z * .3, 1. - v.z / 4.5);
     }`;
   const fs = `
     precision mediump float;
-    uniform mediump float sudut, miring, waktu, puntir;
+    uniform mediump float sudut, miring, waktu, puntir, mode, studio;
     uniform sampler2D depan, belakang;
     uniform vec3 dasar;
     varying vec3 vP, vN, vI;
     vec3 g = vec3(0.);
     void lipat(float fase, vec3 arah, float kuat) { g += cos(fase) * arah * kuat; }
     float garis(float d) { return 1. - smoothstep(.001, .0045, abs(d)); }
+
+    float danauSDF(vec2 q) {
+      float a = atan(q.y, q.x);
+      float r = length(q);
+      float batas = .72
+        + .095 * sin(a * 3. + .6)
+        + .062 * sin(a * 5. - 1.2 + sin(waktu * .25) * .3)
+        + .042 * cos(a * 7. + 2.1)
+        + .025 * sin(a * 11. - waktu * .35);
+      float d = r - batas;
+      d = min(d, length(q - vec2(-.78, .28)) - .115);
+      d = min(d, length(q - vec2(.81, .22)) - .1);
+      d = min(d, length(q - vec2(.52, .66)) - .082);
+      d = min(d, length(q - vec2(-.48, .68)) - .078);
+      return d;
+    }
+    float tinggiDanau(vec2 q) {
+      float d = danauSDF(q);
+      float tepi = clamp(-d / .16, 0., 1.);
+      float kubah = sqrt(max(0., tepi * (2. - tepi))) * .095;
+      float r = length(q);
+      float riak = sin(r * 22. - waktu * 2.1) * .0055 * exp(-r * 1.35)
+                 + sin(q.x * 9. + q.y * 7. - waktu * 1.1) * .0045 * tepi
+                 + cos(q.x * 14. - q.y * 11. + waktu * .8) * .003 * tepi;
+      return kubah + riak;
+    }
+
     void main() {
-      if (vI.x > 2.5) { gl_FragColor = vec4(dasar * .2, 1.); return; }
+      if (mode > .5) {
+        vec2 q = vI.xy;
+        float d = danauSDF(q);
+        float alpha = 1. - smoothstep(-.012, .012, d);
+        if (alpha <= .005) discard;
+        float e = .012;
+        float h = tinggiDanau(q);
+        vec3 n = normalize(vec3((h - tinggiDanau(q + vec2(e, 0.))) / e, 1., (h - tinggiDanau(q + vec2(0., e))) / e));
+        float tilt = miring + .2;
+        float c = cos(tilt), s = sin(tilt);
+        vec3 N = normalize(vec3(n.x, n.y * c - n.z * s, n.y * s + n.z * c));
+        vec3 L = normalize(vec3(-.55, .65, .52));
+        float tebal = clamp(-d / .22, 0., 1.);
+        float arus = .5 + .5 * sin(q.x * 6. - q.y * 5. + waktu * .6);
+        vec3 warna = mix(vec3(.52, .008, .02), vec3(.14, .0, .005), tebal * .75 + arus * .25);
+        float bayangan = 1. - .58 * exp(-dot(q * vec2(1.05, 1.35), q * vec2(1.05, 1.35)) * 2.7);
+        warna *= bayangan;
+        float sinar = max(dot(N, L), 0.);
+        warna *= mix(.52, .72, studio) + .65 * sinar;
+        vec3 H = normalize(L + vec3(0., 0., 1.));
+        warna += vec3(1., .76, .78) * pow(max(dot(N, H), 0.), 72.) * .95;
+        vec3 tepiDanau = mix(vec3(.8, .03, .07), vec3(1., .86, .88), studio);
+        warna += tepiDanau * pow(1. - clamp(abs(N.z), 0., 1.), 2.4) * .45;
+        gl_FragColor = vec4(warna * alpha, alpha);
+        return;
+      }
+
+      if (vI.x > 2.5) { gl_FragColor = vec4(dasar * mix(.2, .32, studio), 1.); return; }
       vec3 p = vP, warna = dasar;
       float ax = abs(p.x), s = sign(p.x), w = abs(vI.y), badan = 1. - w, jahit = 0.;
       if (vI.x < .5) {
@@ -703,7 +802,6 @@ function buatKaos3D() {
         warna = mix(cetak, dasar, smoothstep(.08, .4, w));
       } else warna = dasar * (.84 + .16 * abs(sin(atan(p.x, p.z - .02) * 64.)));
 
-      /* kerutan kain yang ikut bergerak */
       float a1 = p.y * 3.1 + waktu * .7;
       lipat(p.x * 15. + sin(a1) * 2.2 + puntir * p.y * 14., vec3(15., cos(a1) * 6.8 + puntir * 14., 0.), .011 * smoothstep(.35, -.8, p.y) * badan);
       lipat((p.y - ax * .75) * 31. + sin(p.x * 5.) * 1.5, vec3(-23. * s + cos(p.x * 5.) * 7.5, 31., 0.),
@@ -722,15 +820,21 @@ function buatKaos3D() {
       vec3 N = vec3(n.x, n.y * c - n.z * si, n.y * si + n.z * c);
       float dalam = 1.;
       if (!gl_FrontFacing) { N = -N; dalam = .3; warna = dasar; jahit = 0.; }
-      vec3 L = normalize(vec3(-.55, .55, .65));
+      vec3 L = normalize(mix(vec3(-.55, .55, .65), vec3(-.3, .62, .73), studio));
       float sinar = max((dot(N, L) + .25) / 1.25, 0.);
-      float terang = .4 + .56 * sinar + .13 * max(dot(N, normalize(vec3(.8, .1, .45))), 0.);
-      float kilap = pow(max(dot(N, normalize(L + vec3(0, 0, 1))), 0.), 6.);
+      float isiKanan = max(dot(N, normalize(vec3(.8, .15, .5))), 0.);
+      float isiAtas = max(dot(N, normalize(vec3(0., .85, .52))), 0.);
+      float terangMerah = .4 + .56 * sinar + .13 * isiKanan;
+      float terangStudio = .68 + .44 * sinar + .24 * isiKanan + .12 * isiAtas;
+      float terang = mix(terangMerah, terangStudio, studio);
+      float kilap = pow(max(dot(N, normalize(L + vec3(0, 0, 1))), 0.), mix(6., 10., studio));
       float tepi = pow(1. - clamp(abs(N.z), 0., 1.), 2.6);
-      float gelap = 1. - .75 * dasar.g;
+      float gelap = mix(1. - .75 * dasar.g, 1. - .55 * dasar.g, studio);
       float serat = fract(sin(dot(floor(p.xy * 330.), vec2(12.9, 78.2))) * 43758.5) - .5;
-      warna = warna * terang * (1. - .22 * jahit) + (vec3(.115, .095, .1) * kilap + .035 * sinar * sinar + .05 * jahit * sinar) * gelap;
-      warna = warna * vI.z + vec3(.72, .02, .07) * tepi * vI.z + serat * .018;
+      vec3 warnaKilap = mix(vec3(.115, .095, .1), vec3(.14, .14, .15), studio);
+      vec3 warnaTepi = mix(vec3(.72, .02, .07), vec3(.88, .91, .98) * .55, studio);
+      warna = warna * terang * (1. - .22 * jahit) + (warnaKilap * kilap + .035 * sinar * sinar + .05 * jahit * sinar) * gelap;
+      warna = warna * vI.z + warnaTepi * tepi * vI.z + serat * .018;
       gl_FragColor = vec4(warna * dalam, 1.);
     }`;
 
@@ -746,22 +850,30 @@ function buatKaos3D() {
   gl.useProgram(program);
   gl.enable(gl.DEPTH_TEST);
 
-  const { data, indeks } = buatJaring();
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indeks, gl.STATIC_DRAW);
-  ["p", "nor", "info"].forEach((nama, i) => {
+  const kaosMesh = buatJaring();
+  const kaosVbo = gl.createBuffer(), kaosIbo = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, kaosVbo);
+  gl.bufferData(gl.ARRAY_BUFFER, kaosMesh.data, gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, kaosIbo);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, kaosMesh.indeks, gl.STATIC_DRAW);
+
+  const danauMesh = buatJaringDanau();
+  const danauVbo = gl.createBuffer(), danauIbo = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, danauVbo);
+  gl.bufferData(gl.ARRAY_BUFFER, danauMesh.data, gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, danauIbo);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, danauMesh.indeks, gl.STATIC_DRAW);
+
+  const lokasi = ["p", "nor", "info"].map(nama => {
     const a = gl.getAttribLocation(program, nama);
     gl.enableVertexAttribArray(a);
-    gl.vertexAttribPointer(a, 3, gl.FLOAT, false, 36, i * 12);
+    return a;
   });
   const U = {};
-  ["sudut", "miring", "waktu", "puntir", "goyang", "angkat", "depan", "belakang", "dasar"].forEach(k => U[k] = gl.getUniformLocation(program, k));
+  ["sudut", "miring", "waktu", "puntir", "goyang", "angkat", "depan", "belakang", "dasar", "mode", "studio"].forEach(k => U[k] = gl.getUniformLocation(program, k));
   gl.uniform1i(U.depan, 0);
   gl.uniform1i(U.belakang, 1);
 
-  /* desain diambil dari foto lalu ditempel ke kain */
   const muat = nama => new Promise((ok, gagal) => {
     const img = new Image();
     let cadangan = false;
@@ -780,13 +892,12 @@ function buatKaos3D() {
     x.fillRect(0, 0, 1024, 1024);
     if (img) {
       const k = img.naturalWidth / 1000, [bx0, atas, bx1] = atur.badan, [x0, y0, x1, y1] = atur.cetak;
-      const s = 1.1 / (bx1 - bx0); // satuan 3D per piksel foto
+      const s = 1.1 / (bx1 - bx0);
       const W = (x1 - x0) * s / 1.2 * 1024, H = (y1 - y0) * s / 1.83 * 1024;
       const potong = document.createElement("canvas");
       potong.width = Math.round(W); potong.height = Math.round(H);
       const y = potong.getContext("2d");
       y.drawImage(img, x0 * k, y0 * k, (x1 - x0) * k, (y1 - y0) * k, 0, 0, potong.width, potong.height);
-      // warna kain pada foto dibuat tembus supaya hanya desainnya yang menempel
       const piksel = y.getImageData(0, 0, potong.width, potong.height), d = piksel.data;
       const [batas, lembut] = rgb[0] > 128 ? [18, 40] : [9, 24];
       for (let i = 0; i < d.length; i += 4) {
@@ -795,7 +906,7 @@ function buatKaos3D() {
       }
       y.putImageData(piksel, 0, 0);
       y.globalCompositeOperation = "destination-in";
-      for (const [gx, gy, panjang] of [[1, 0, potong.width], [0, 1, potong.height]]) { // tepi dibuat membaur
+      for (const [gx, gy, panjang] of [[1, 0, potong.width], [0, 1, potong.height]]) {
         const g = y.createLinearGradient(0, 0, gx * panjang, gy * panjang), t = 14 / panjang;
         g.addColorStop(0, "#0000"); g.addColorStop(t, "#000"); g.addColorStop(1 - t, "#000"); g.addColorStop(1, "#0000");
         y.fillStyle = g; y.fillRect(0, 0, potong.width, potong.height);
@@ -810,7 +921,7 @@ function buatKaos3D() {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     return t;
   }
-  function warnaKain(img, atur) { // rata-rata warna di empat sudut desain
+  function warnaKain(img, atur) {
     const c = document.createElement("canvas");
     c.width = c.height = 1000;
     const x = c.getContext("2d");
@@ -834,7 +945,7 @@ function buatKaos3D() {
         dasar: rgb.map(v => v / 255)
       };
     } catch {
-      simpanan[p.id] = "gagal"; // misalnya file dibuka langsung dari HP, bukan dari GitHub Pages
+      simpanan[p.id] = "gagal";
     }
   }
   kanvas.hidden = true;
@@ -842,7 +953,7 @@ function buatKaos3D() {
   let hilang = false;
   kanvas.addEventListener("webglcontextlost", () => { hilang = true; kanvas.hidden = true; });
 
-  return (p, sudut, gerak, miring, waktu) => {
+  return (p, sudut, gerak, miring, waktu, studio) => {
     if (hilang) return false;
     const m = simpanan[p.id];
     if (!m) siapkan(p);
@@ -852,6 +963,7 @@ function buatKaos3D() {
     const ukuran = Math.min(1000, Math.round($("#panggung").clientWidth * jepit(devicePixelRatio, 1.5, 2)));
     if (kanvas.width !== ukuran) kanvas.width = kanvas.height = ukuran;
     gl.viewport(0, 0, ukuran, ukuran);
+    gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, m.belakang);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, m.depan);
@@ -862,7 +974,22 @@ function buatKaos3D() {
     gl.uniform1f(U.goyang, gerak.goyang.x);
     gl.uniform2f(U.angkat, gerak.kanan.x, gerak.kiri.x);
     gl.uniform3fv(U.dasar, m.dasar);
-    gl.drawElements(gl.TRIANGLES, indeks.length, gl.UNSIGNED_SHORT, 0);
+    gl.uniform1f(U.studio, studio);
+
+    gl.disable(gl.BLEND);
+    gl.uniform1f(U.mode, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, kaosVbo);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, kaosIbo);
+    lokasi.forEach((a, i) => gl.vertexAttribPointer(a, 3, gl.FLOAT, false, 36, i * 12));
+    gl.drawElements(gl.TRIANGLES, kaosMesh.indeks.length, gl.UNSIGNED_SHORT, 0);
+
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.uniform1f(U.mode, 1);
+    gl.bindBuffer(gl.ARRAY_BUFFER, danauVbo);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, danauIbo);
+    lokasi.forEach((a, i) => gl.vertexAttribPointer(a, 3, gl.FLOAT, false, 36, i * 12));
+    gl.drawElements(gl.TRIANGLES, danauMesh.indeks.length, gl.UNSIGNED_SHORT, 0);
     return true;
   };
 }
@@ -880,47 +1007,57 @@ function tampilLagu() {
 }
 const berhentiMenunggu = () => pemicu.forEach(j => removeEventListener(j, saatSentuh, true));
 const putarLagu = () => lagu.play().then(() => { berhentiMenunggu(); tampilLagu(); });
-// browser sering melarang suara sebelum layar disentuh, jadi sentuhan pertama menyalakan lagu
 function saatSentuh(e) {
   if (!tombolLagu.contains(e.target)) putarLagu().catch(() => {});
 }
 lagu.onplay = lagu.onpause = tampilLagu;
 lagu.onerror = () => { laguAda = false; berhentiMenunggu(); lagu.pause(); tampilLagu(); };
 pemicu.forEach(j => addEventListener(j, saatSentuh, true));
-putarLagu().catch(() => {}); // langsung putar kalau browser mengizinkan
+putarLagu().catch(() => {});
 tombolLagu.onclick = () => {
   berhentiMenunggu();
   if (laguAda && !lagu.paused) return lagu.pause();
   putarLagu().catch(() => beritahu(laguAda ? "Lagu belum bisa diputar. Tekan sekali lagi." : "Lagu belum ada. Upload file lagu.mp3 ke GitHub."));
 };
 
-/* ===== Putaran kaos utama ===== */
+/* ===== Putaran kaos utama & Link Langsung Produk ===== */
 const panggung = $("#panggung"), imgUtama = $("#utamaImg");
-let kaos3D = null, tengkorak = null, introAktif = true;
-$("h1").innerHTML = `<span class="nama3d" aria-hidden="true">${Array.from({ length: 22 }, (_, i) =>
-  `<b style="--z:${(i - 11) * 1.8}px;--c:hsl(355 100% ${9 + i}%)">BIMA</b>`).join("")}</span>`;
+let kaos3D = null, tengkorak = null;
 const pegas = () => ({ x: 0, v: 0 });
 const gerak = { puntir: pegas(), goyang: pegas(), kanan: pegas(), kiri: pegas() };
-function ayun(p, target, kaku, redam, dt) { // pegas: membuat kain bergerak lentur
+function ayun(p, target, kaku, redam, dt) {
   p.v = (p.v + (target - p.x) * kaku * dt) * redam ** dt;
   p.x += p.v * dt;
 }
-let utama = PRODUK[0], sudut = 0, halus = 0, laju = 0, tujuan = null, dorong = 0, tahan = false, jeda = false;
+const produkDariHash = () => {
+  const id = location.hash.slice(1).toLowerCase();
+  return PRODUK.find(p => p.id.toLowerCase() === id);
+};
+let utama = produkDariHash() || PRODUK[0], sudut = 0, halus = 0, laju = 0, tujuan = null, dorong = 0, tahan = false, jeda = false;
+let studioAktif = false, nilaiStudio = 0;
 let xLama = 0, diam = 0, miring = .05, arahMiring = .05, lalu = performance.now(), pakai3D = false;
 
-function pilihUtama(p) {
+function pilihUtama(p, ubahHash = true) {
   utama = p; tujuan = null; dorong = 0;
   sudut = halus = -25; laju = 0;
   imgUtama.alt = p.nama;
   $$("#pilihan button").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === p.id));
+  if (ubahHash && history.replaceState) {
+    try { history.replaceState(null, "", "#" + p.id); } catch {}
+  }
 }
 PRODUK.forEach(p => {
   const b = document.createElement("button");
-  b.className = "chip"; b.dataset.id = p.id; b.textContent = p.nama;
-  b.onclick = () => pilihUtama(p);
+  b.className = "chip"; b.dataset.id = p.id;
+  b.textContent = p.status === "soldout" ? `${p.nama} (Sold Out)` : p.nama;
+  b.onclick = () => pilihUtama(p, true);
   $("#pilihan").append(b);
 });
-pilihUtama(utama);
+pilihUtama(utama, false);
+addEventListener("hashchange", () => {
+  const p = produkDariHash();
+  if (p && p.id !== utama.id) pilihUtama(p, false);
+});
 
 function jalan(w) {
   const dt = Math.max(0, Math.min((w - lalu) / 16.67, 3));
@@ -937,6 +1074,7 @@ function jalan(w) {
   halus += (sudut - halus) * Math.min(.16 * dt, 1);
   if (dt) laju += (jepit((halus - lamaHalus) / dt, -12, 12) - laju) * Math.min(.2 * dt, 1);
   miring += (arahMiring - miring) * .05;
+  nilaiStudio += ((studioAktif ? 1 : 0) - nilaiStudio) * (tenang ? 1 : Math.min(.14 * dt, 1));
   const detik = w / 1000;
   if (!tenang) {
     const naik = Math.min(.23, Math.abs(laju) * .06);
@@ -948,10 +1086,10 @@ function jalan(w) {
     }
   }
 
-  if (panggung.getBoundingClientRect().bottom > 0 && !(introAktif && pakai3D)) {
-    pakai3D = Boolean(kaos3D && kaos3D(utama, halus * Math.PI / 180, gerak, miring, tenang ? 0 : detik));
+  if (panggung.getBoundingClientRect().bottom > 0) {
+    pakai3D = Boolean(kaos3D && kaos3D(utama, halus * Math.PI / 180, gerak, miring, tenang ? 0 : detik, nilaiStudio));
     imgUtama.hidden = pakai3D;
-    if (!pakai3D) { // cadangan: foto biasa
+    if (!pakai3D) {
       const d = ((halus % 360) + 360) % 360;
       const balik = Boolean(utama.belakang) && d > 90 && d < 270;
       const foto = balik ? utama.belakang : utama.depan;
@@ -960,10 +1098,8 @@ function jalan(w) {
       imgUtama.style.transform = `perspective(900px) rotateY(${putaran}deg)`;
     }
   }
-  if (!introAktif) {
-    gerakHujan(w, dt);
-    if (tengkorak) tengkorak(w);
-  }
+  gerakHujan(w, dt);
+  if (tengkorak) tengkorak(w);
   requestAnimationFrame(jalan);
 }
 requestAnimationFrame(jalan);
@@ -986,6 +1122,13 @@ $("#jeda").onclick = e => {
   e.currentTarget.setAttribute("aria-pressed", jeda);
   e.currentTarget.textContent = jeda ? "Lanjutkan" : "Jeda";
 };
+$("#lampu").onclick = e => {
+  studioAktif = !studioAktif;
+  e.currentTarget.setAttribute("aria-pressed", studioAktif);
+  e.currentTarget.textContent = studioAktif ? "Mode Gelap" : "Lampu Studio";
+  panggung.classList.toggle("studio", studioAktif);
+  beritahu(studioAktif ? "Pencahayaan lampu studio aktif" : "Mode pencahayaan merah gelap aktif");
+};
 $("#pesanIni").onclick = () => {
   $("#cari").value = ""; saringan = "semua"; saring();
   const kartu = $(`.kartu[data-id="${utama.id}"]`);
@@ -994,24 +1137,26 @@ $("#pesanIni").onclick = () => {
   setTimeout(() => kartu.classList.remove("sorot"), 1800);
 };
 
-
 /* ===== Koleksi ===== */
 let suka = ambil("bima-suka"), saringan = "semua";
 
 PRODUK.forEach(p => {
+  const st = STATUS_INFO[p.status] || STATUS_INFO.ready;
+  const habis = p.status === "soldout";
   const k = document.createElement("article");
-  k.className = "kartu"; k.dataset.id = p.id;
+  k.className = `kartu${habis ? " habis" : ""}`; k.dataset.id = p.id;
   k.innerHTML = `
+    <span class="status ${st.kelas}">${st.teks}</span>
     <button class="suka" aria-label="Favoritkan ${p.nama}" aria-pressed="${suka.includes(p.id)}">♥</button>
     <button class="foto" aria-label="Perbesar ${p.nama}"><span><img alt="${p.nama}"></span></button>
     <h3>${p.nama}</h3>
     <p>${p.info}</p>
     <p class="harga">${teksHarga(p)}</p>
     ${p.belakang ? `<div class="baris"><button class="chip" data-sisi="depan" aria-pressed="true">Depan</button><button class="chip" data-sisi="belakang" aria-pressed="false">Belakang</button></div>` : ""}
-    <div class="baris pilih-ukuran">${p.ukuran.map(u => `<button class="chip" data-ukuran="${u}" aria-pressed="false">${u}</button>`).join("")}</div>
-    <div class="jumlah"><button data-ubah="-1" aria-label="Kurangi jumlah">−</button><strong>1</strong><button data-ubah="1" aria-label="Tambah jumlah">+</button></div>
-    <button class="btn utama tambah">Tambah ke keranjang</button>
-    <button class="btn langsung">Pesan langsung</button>`;
+    <div class="baris pilih-ukuran">${p.ukuran.map(u => `<button class="chip" data-ukuran="${u}" aria-pressed="false" ${habis ? "disabled" : ""}>${u}</button>`).join("")}</div>
+    <div class="jumlah"><button data-ubah="-1" aria-label="Kurangi jumlah" ${habis ? "disabled" : ""}>−</button><strong>1</strong><button data-ubah="1" aria-label="Tambah jumlah" ${habis ? "disabled" : ""}>+</button></div>
+    <button class="btn utama tambah" ${habis ? "disabled" : ""}>${habis ? "Stok habis (Sold Out)" : "Tambah ke keranjang"}</button>
+    <button class="btn langsung">${habis ? "Tanya restock via WA" : "Pesan langsung"}</button>`;
   $("#grid").append(k);
 
   let ukuran = null, jumlah = 1, sisi = "depan";
@@ -1026,6 +1171,7 @@ PRODUK.forEach(p => {
     return false;
   };
   $$("[data-ukuran]", k).forEach(b => b.onclick = () => {
+    if (habis) return;
     ukuran = b.dataset.ukuran;
     $$("[data-ukuran]", k).forEach(x => x.setAttribute("aria-pressed", x === b));
   });
@@ -1037,20 +1183,21 @@ PRODUK.forEach(p => {
     if (!tenang) img.animate([{ transform: "rotateY(90deg)" }, { transform: "rotateY(0deg)" }], { duration: 600, easing: "cubic-bezier(.22,1,.36,1)" });
   });
   $$("[data-ubah]", k).forEach(b => b.onclick = () => {
+    if (habis) return;
     jumlah = Math.max(1, Math.min(99, jumlah + Number(b.dataset.ubah)));
     $(".jumlah strong", k).textContent = jumlah;
   });
   $(".tambah", k).onclick = e => {
-    if (!wajibUkuran()) return;
+    if (habis || !wajibUkuran()) return;
     const ada = isi.find(i => i.id === p.id && i.ukuran === ukuran);
     if (ada) ada.jumlah = Math.min(99, ada.jumlah + jumlah);
     else isi.push({ id: p.id, ukuran, jumlah });
     tampilKeranjang();
     percik(e.currentTarget);
-    hujanUang();
     beritahu(`${p.nama} ukuran ${ukuran} masuk keranjang`);
   };
   $(".langsung", k).onclick = () => {
+    if (habis) return bukaWA(`Halo Bima, apakah kaos ${p.nama} ada rencana restock?`);
     if (!wajibUkuran()) return;
     bukaWA(`Halo Bima, saya mau pesan:\n${p.nama}, ukuran ${ukuran}, jumlah ${jumlah}\n${teksHarga(p)}`);
   };
@@ -1071,7 +1218,7 @@ function saring() {
   $$(".kartu").forEach(k => {
     const p = cariProduk(k.dataset.id);
     const cocok = p.nama.toLowerCase().includes(kata) &&
-      (saringan === "semua" || (saringan === "suka" ? suka.includes(p.id) : p.warna === saringan));
+      (saringan === "semua" || (saringan === "suka" ? suka.includes(p.id) : saringan === "ready" ? p.status === "ready" : p.warna === saringan));
     k.hidden = !cocok;
     if (cocok) tampil++;
   });
@@ -1081,8 +1228,77 @@ function saring() {
 $("#cari").oninput = saring;
 $$("[data-saring]").forEach(b => b.onclick = () => { saringan = b.dataset.saring; saring(); });
 
+/* ===== Kalkulator Rekomendasi Ukuran Otomatis ===== */
+const TABEL_UKURAN = [
+  { kode: "S", lebar: 48, panjang: 68 },
+  { kode: "M", lebar: 50, panjang: 70 },
+  { kode: "L", lebar: 53, panjang: 73 },
+  { kode: "XL", lebar: 56, panjang: 76 },
+  { kode: "XXL", lebar: 59, panjang: 79 }
+];
+const bodyTabel = $("#bodyTabelUkuran");
+TABEL_UKURAN.forEach(u => {
+  const tr = document.createElement("tr");
+  tr.dataset.kode = u.kode;
+  tr.innerHTML = `<td><strong>${u.kode}</strong></td><td>${u.lebar} cm</td><td>${u.panjang} cm</td>`;
+  bodyTabel.append(tr);
+});
+
+let rekomendasiTerakhir = null;
+function hitungRekomendasiUkuran(t, b) {
+  if (!(t >= 80 && t <= 230 && b >= 20 && b <= 250)) {
+    rekomendasiTerakhir = null;
+    $("#boxRekom").hidden = true;
+    $("#teksRekom").textContent = "Masukkan tinggi dan berat badan di samping untuk rekomendasi otomatis.";
+    $$("tr", bodyTabel).forEach(r => r.classList.remove("aktif"));
+    return null;
+  }
+  const idxTinggi = t < 162 ? 0 : t <= 168 ? 1 : t <= 175 ? 2 : t <= 182 ? 3 : 4;
+  const idxBerat = b < 53 ? 0 : b <= 63 ? 1 : b <= 74 ? 2 : b <= 86 ? 3 : 4;
+  const idxPas = Math.max(idxTinggi, idxBerat);
+  const idxOver = Math.min(4, idxPas + 1);
+  const pas = TABEL_UKURAN[idxPas];
+  const over = TABEL_UKURAN[idxOver];
+  rekomendasiTerakhir = { tinggi: t, berat: b, pas, over };
+
+  $("#ukPas").textContent = pas.kode;
+  $("#dimPas").textContent = `${pas.lebar} × ${pas.panjang} cm`;
+  $("#ukOver").textContent = over.kode;
+  $("#dimOver").textContent = idxPas === 4 ? "Potongan paling lega" : `${over.lebar} × ${over.panjang} cm`;
+  $("#teksRekom").textContent = `Untuk tinggi ${t} cm dan berat ${b} kg, berikut ukuran yang paling cocok:`;
+  $("#boxRekom").hidden = false;
+  $$("tr", bodyTabel).forEach(r => r.classList.toggle("aktif", r.dataset.kode === pas.kode));
+  return rekomendasiTerakhir;
+}
+
+const formUkuran = $("#formUkuran");
+formUkuran.oninput = () => {
+  const t = Number(formUkuran.tinggi.value);
+  const b = Number(formUkuran.berat.value);
+  hitungRekomendasiUkuran(t, b);
+};
+formUkuran.onsubmit = e => {
+  e.preventDefault();
+  const res = hitungRekomendasiUkuran(Number(formUkuran.tinggi.value), Number(formUkuran.berat.value));
+  if (res) {
+    $("#hasilUkuran").scrollIntoView({ behavior: tenang ? "auto" : "smooth", block: "nearest" });
+    beritahu(`Rekomendasi: ${res.pas.kode} (Pas) atau ${res.over.kode} (Oversize)`);
+  }
+};
+$("#kirimUkuranWA").onclick = () => {
+  if (!rekomendasiTerakhir) {
+    if (!formUkuran.reportValidity()) return;
+    hitungRekomendasiUkuran(Number(formUkuran.tinggi.value), Number(formUkuran.berat.value));
+  }
+  const r = rekomendasiTerakhir;
+  bukaWA(`Halo Bima, tolong konfirmasi ukuran kaos.\nTinggi: ${r.tinggi} cm\nBerat: ${r.berat} kg\nRekomendasi kalkulator: ${r.pas.kode} (pas) / ${r.over.kode} (oversize)`);
+};
+
 /* ===== Keranjang ===== */
-let isi = ambil("bima-keranjang").filter(i => cariProduk(i.id) && i.jumlah > 0);
+let isi = ambil("bima-keranjang").filter(i => {
+  const p = cariProduk(i.id);
+  return p && p.status !== "soldout" && i.jumlah > 0;
+});
 
 function teksTotal() {
   if (isi.some(i => cariProduk(i.id).harga == null)) return "dikonfirmasi admin";
@@ -1124,11 +1340,6 @@ $("#formPesan").onsubmit = e => {
     `Catatan: ${f.catatan || "-"}`
   ].join("\n"));
 };
-$("#formUkuran").onsubmit = e => {
-  e.preventDefault();
-  const f = Object.fromEntries(new FormData(e.target));
-  bukaWA(`Halo Bima, tolong sarankan ukuran kaos.\nTinggi: ${f.tinggi} cm\nBerat: ${f.berat} kg`);
-};
 
 /* ===== Foto besar ===== */
 const area = $("#area"), imgBesar = $("#imgBesar");
@@ -1160,9 +1371,10 @@ area.onpointermove = e => { if (area.classList.contains("dekat")) arahkan(e); };
 
 addEventListener("scroll", () => $("#keAtas").hidden = scrollY < 500, { passive: true });
 $("#keAtas").onclick = () => scrollTo({ top: 0, behavior: tenang ? "auto" : "smooth" });
-/* ===== Sepasang tangan tengkorak 3D di kiri dan kanan nama ===== */
+
+/* ===== Sepasang tangan tengkorak 3D ===== */
 function buatTengkorak() {
-  const kanvas = $("#tengkorak"), nama = $(".nama3d"), gl = kanvas.getContext("webgl", { antialias: true });
+  const kanvas = $("#tengkorak"), gl = kanvas.getContext("webgl", { antialias: true });
   if (!gl) return null;
   const vs = `
     attribute vec3 p, n; attribute vec2 d;
@@ -1199,7 +1411,7 @@ function buatTengkorak() {
       vec3 hasil = warna * (vec3(.17, .1, .1) + vec3(1., .95, .9) * terang * .9);
       hasil += vec3(.95, .02, .08) * (max(dot(n, M), 0.) * .32 + pow(1. - clamp(n.z, 0., 1.), 3.) * .55);
       hasil += vec3(1., .82, .76) * pow(max(dot(n, normalize(K + vec3(0, 0, 1))), 0.), mix(22., 70., darah)) * mix(.22, .8, darah);
-      float a = smoothstep(.0, .24, gl_FragCoord.y / tinggi); // lengan memudar di bawah
+      float a = smoothstep(.0, .24, gl_FragCoord.y / tinggi);
       gl_FragColor = vec4(hasil * a, a);
     }`;
   const program = gl.createProgram();
@@ -1215,7 +1427,6 @@ function buatTengkorak() {
   const lokasi = ["p", "n", "d"].map(a => gl.getAttribLocation(program, a));
   const [uProyeksi, uModel, uTinggi, uSisi] = ["proyeksi", "model", "tinggi", "sisi"].map(u => gl.getUniformLocation(program, u));
 
-  // tulang dibuat seperti bubutan: batang ramping dengan bonggol di kedua ujung
   let benih = 0;
   function bentukTulang(panjang, awal, akhir, batang, bulat) {
     const R = 26, S = 16, titik = [], t_ = [], indeks = [], s = benih += 1.37;
@@ -1258,7 +1469,6 @@ function buatTengkorak() {
     return { vbo, ibo, jumlah: indeks.length, panjang };
   }
 
-  // matriks 4x4
   const kali = (a, b) => { const c = new Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) c[i * 4 + j] = a[j] * b[i * 4] + a[4 + j] * b[i * 4 + 1] + a[8 + j] * b[i * 4 + 2] + a[12 + j] * b[i * 4 + 3]; return c; };
   const geser = (x, y, z = 0) => [1,0,0,0, 0,1,0,0, 0,0,1,0, x,y,z,1];
   const putarX = a => [1,0,0,0, 0,Math.cos(a),Math.sin(a),0, 0,-Math.sin(a),Math.cos(a),0, 0,0,0,1];
@@ -1266,10 +1476,8 @@ function buatTengkorak() {
   const putarZ = a => [Math.cos(a),Math.sin(a),0,0, -Math.sin(a),Math.cos(a),0,0, 0,0,1,0, 0,0,0,1];
   const rantai = (...m) => m.reduce(kali);
 
-  // pergelangan: 8 tulang kecil
   const pergelangan = [[-.2,.07],[-.065,.055],[.07,.06],[.19,.09],[-.23,.2],[-.095,.19],[.05,.2],[.18,.19]]
     .map(([x, y], i) => ({ x, y, z: i % 2 * .02, t: bentukTulang(.17, .085 + i % 3 * .008, 0, 0, true) }));
-  // jari: pangkal, arah, lalu tulang dari telapak ke ujung [panjang, bonggol bawah, bonggol atas, batang]
   const jari = [
     { x: -.27, y: .15, arah: .72, ruas: [[.56,.1,.092,.056], [.42,.088,.07,.046], [.3,.066,.026,.027]] },
     { x: -.2, y: .26, arah: .17, ruas: [[.92,.092,.098,.05], [.53,.086,.068,.045], [.34,.064,.05,.033], [.26,.048,.022,.022]] },
@@ -1294,7 +1502,7 @@ function buatTengkorak() {
     gl.uniform1f(uSisi, sisi);
     for (const c of pergelangan) gambar(c.t, kali(akar, geser(c.x, c.y, c.z)));
     for (const l of lengan) gambar(l.t, rantai(akar, geser(l.x, .02), putarZ(l.a)));
-    const genggam = Math.max(0, Math.sin(waktu * 1.15 + f * .4)) ** 6 * .42; // sesekali mencengkeram
+    const genggam = Math.max(0, Math.sin(waktu * 1.15 + f * .4)) ** 6 * .42;
     jari.forEach((j, i) => {
       const lipat = .22 + .2 * Math.sin(waktu * 2.2 - i * .7 + f) + genggam;
       let m = rantai(akar, geser(j.x, j.y), putarZ(j.arah), putarY(i ? 0 : .55));
@@ -1318,265 +1526,21 @@ function buatTengkorak() {
     if (kanvas.width !== L || kanvas.height !== T) { kanvas.width = L; kanvas.height = T; }
     gl.viewport(0, 0, L, T);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    const perSatuan = Math.min(kotak.height / 2.7, kotak.width / 5.1); // piksel untuk satu satuan 3D
+    const perSatuan = Math.min(kotak.height / 2.7, kotak.width / 4.4);
     const lebar = kotak.width / perSatuan, tinggi = kotak.height / perSatuan, D = 9;
     gl.uniformMatrix4fv(uProyeksi, false, [2 * D / lebar,0,0,0, 0,2 * D / tinggi,0,0, 0,0,-1.05,-1, 0,0,D * 1.05 - 2,D]);
     gl.uniform1f(uTinggi, T);
-    const jarak = Math.min(lebar / 2 - .72, nama.offsetWidth / 2 / perSatuan + .76); // diletakkan tepat di samping nama
-    const maju = tenang ? 1 : Math.min((w - mulai) / 1500, 1), naik = (1 - maju) ** 3 * 2.6; // muncul dari bawah
+    const jarak = Math.min(lebar / 2 - .72, 1.15);
+    const maju = tenang ? 1 : Math.min((w - mulai) / 1500, 1), naik = (1 - maju) ** 3 * 2.6;
     const waktu = tenang ? 1 : w / 1000;
     for (const sisi of [-1, 1]) satuTangan(sisi, sisi * jarak, naik, waktu);
   };
 }
 
-/* ===== Intro: banjir darah ===== */
-const layar = $("#pembuka"), latar = $$("header, main, footer");
-latar.forEach(el => el.inert = true);
-document.documentElement.style.overflow = "hidden";
-
-// coretan nama: [tebal, titik-titik]
-const NAMA = [
-  [66, [150,185, 143,320, 124,455, 104,578]],
-  [58, [86,262, 178,208, 292,206, 322,272, 268,338, 170,378]],
-  [62, [168,380, 286,366, 358,424, 336,502, 232,550, 62,552]],
-  [48, [388,252, 442,216, 532,222]],
-  [66, [466,222, 450,330, 434,448, 428,546]],
-  [46, [366,566, 432,534, 516,540]],
-  [64, [540,570, 576,420, 634,206]],
-  [56, [636,212, 666,330, 702,428]],
-  [56, [704,426, 748,320, 816,196]],
-  [66, [816,200, 814,340, 828,468, 858,548, 902,524]],
-  [62, [902,584, 962,420, 1034,196]],
-  [64, [1034,200, 1060,336, 1088,458, 1120,536, 1176,516]],
-  [42, [884,458, 996,424, 1166,390]]
-];
-// lelehan di bawah huruf: [x, y, panjang, tebal]
-const LELEH = [[108,566,92,17], [150,545,50,12], [262,538,128,15], [430,535,104,19], [490,540,52,11], [548,552,80,18], [700,424,96,13], [848,530,118,15], [910,560,66,19], [1112,524,108,14]];
-
-// gambar nama menjadi tekstur: merah = bentuk, hijau = tonjolan, biru = bayangan
-function teksturNama() {
-  const W = 900, H = 570;
-  const buat = () => { const c = document.createElement("canvas"); c.width = W; c.height = H; return [c, c.getContext("2d")]; };
-  const [bentuk, g] = buat();
-  g.scale(.75, .75);
-  g.fillStyle = g.strokeStyle = "#fff"; g.lineCap = "round";
-  const halus = (a, b, c, d, t) => .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
-  const miring = (x, y) => [x + (540 - y) * .13 - 30, y];
-  for (const [tebal, p] of NAMA) {
-    const n = p.length / 2, ambil = i => miring(p[Math.max(0, Math.min(n - 1, i)) * 2], p[Math.max(0, Math.min(n - 1, i)) * 2 + 1]);
-    for (let i = 0; i < n - 1; i++) {
-      const [A, B, C, D] = [i - 1, i, i + 1, i + 2].map(ambil);
-      for (let j = 0; j <= 40; j++) {
-        const t = (i + j / 40) / (n - 1), tekan = t < .1 ? 1.2 - t * 2 : t > .78 ? 1 - (t - .78) * 2 : 1;
-        g.beginPath(); g.arc(halus(A[0], B[0], C[0], D[0], j / 40), halus(A[1], B[1], C[1], D[1], j / 40), tebal * tekan / 2, 0, 6.3); g.fill();
-      }
-    }
-  }
-  for (const [x0, y, panjang, tebal] of LELEH) {
-    const x = miring(x0, y)[0];
-    g.beginPath(); g.moveTo(x - tebal * .9, y - 12); g.quadraticCurveTo(x - tebal * .3, y + 14, x - tebal * .3, y + panjang);
-    g.lineTo(x + tebal * .3, y + panjang); g.quadraticCurveTo(x + tebal * .3, y + 14, x + tebal * .9, y - 12); g.fill();
-    g.beginPath(); g.ellipse(x, y + panjang, tebal * .56, tebal * .75, 0, 0, 6.3); g.fill();
-  }
-  const warnai = (sumber, warna) => {
-    const [c, x] = buat();
-    x.drawImage(sumber, 0, 0); x.globalCompositeOperation = "source-in"; x.fillStyle = warna; x.fillRect(0, 0, W, H);
-    return c;
-  };
-  const kabur = radius => { // bayangan dipakai sebagai pengabur, jalan di semua browser
-    const [c, x] = buat();
-    x.shadowColor = "#fff"; x.shadowBlur = radius; x.shadowOffsetX = W * 2;
-    x.drawImage(bentuk, -W * 2, 0);
-    return c;
-  };
-  const [hasil, h] = buat();
-  h.fillStyle = "#000"; h.fillRect(0, 0, W, H);
-  h.globalCompositeOperation = "lighter";
-  h.drawImage(warnai(bentuk, "#f00"), 0, 0); h.drawImage(warnai(kabur(16), "#0f0"), 0, 0); h.drawImage(warnai(kabur(60), "#00f"), 0, 0);
-  return hasil;
-}
-
-function buatDarahIntro(kanvas) {
-  const gl = kanvas.getContext("webgl", { antialias: false });
-  if (!gl) return null;
-  const vs = "attribute vec2 p; void main() { gl_Position = vec4(p, 0., 1.); }";
-  const fs = `
-    #ifdef GL_FRAGMENT_PRECISION_HIGH
-    precision highp float;
-    #else
-    precision mediump float;
-    #endif
-    uniform vec2 res; uniform float w, atas; uniform vec4 kotak; uniform sampler2D tx;
-    float h1(float n) { return fract(sin(n * 91.345) * 4758.5453); }
-    float h2(vec2 q) { return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }
-    float derau(vec2 q) { vec2 i = floor(q), f = fract(q); f = f * f * (3. - 2. * f);
-      return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
-    float lebur(float a, float b, float k) { float h = max(k - abs(a - b), 0.) / k; return min(a, b) - h * h * k * .25; }
-    float kapsul(vec2 p, float x, float y0, float y1, float r) { return length(vec2(p.x - x, p.y - clamp(p.y, y0, y1))) - r; }
-    // jarak ke tepi darah, negatif berarti di dalam darah
-    float darah(vec2 p) {
-      float L = res.x / res.y, d = 9., sela = max(L / 14., .115);
-      float gelombang = .022 * sin(p.x * 11. + w * 5.) + .014 * sin(p.x * 27. - w * 8.) + .03 * (derau(vec2(p.x * 7., w * 1.6)) - .5);
-      if (w < 3.5) {
-        d = p.y - (.05 * smoothstep(.1, 1.2, w) - .03 + gelombang * .5 + .35 * smoothstep(.7, 1.8, w)); // genangan di atas
-        for (int i = 0; i < 15; i++) {
-          float n = float(i), x = (n + .15 + .7 * h1(n + 1.)) * sela, r = .008 + .016 * h1(n + 5.);
-          if (x > L + .03 || abs(p.x - x) > .22) continue;
-          float s = .15 + .75 * h1(n + 9.), y = (.2 + .75 * h1(n + 3.)) * smoothstep(s, s + 1.15, w) - .06;
-          x += .006 * sin(p.y * 17. + n * 4.);
-          d = lebur(d, lebur(kapsul(p, x, -.2, y, r * .75), length((p - vec2(x, y)) * vec2(1., .8)) - r * 1.35, .03), .06);
-          float j = (w - s * .7 - .1) * 1.15; // tetesan jatuh
-          if (j > 0.) d = lebur(d, length((p - vec2(x + sela * (h1(n + 17.) - .5), j * j * 1.25 - .05)) * vec2(1.25, .62)) - r * .8, .035);
-        }
-        d = lebur(d, mix(1.2, -.3, smoothstep(.7, 1.95, w)) + gelombang - p.y, .08); // banjir naik dari bawah
-      } else { // darah surut ke atas sampai ke bagian header
-        float e = smoothstep(3.5, 4.75, w), dasar = mix(1.32, atas - .035, e);
-        d = p.y - dasar - gelombang * (1. - e * .7);
-        for (int i = 0; i < 15; i++) {
-          float n = float(i), x = (n + .2 + .6 * h1(n + 21.)) * sela, r = .01 + .015 * h1(n + 25.);
-          if (x > L + .03 || abs(p.x - x) > .2) continue;
-          float y = dasar + (.06 + .3 * h1(n + 23.)) * sin(3.1416 * clamp(e * .93, 0., 1.));
-          d = lebur(d, lebur(kapsul(p, x, dasar - .2, y, r * .7), length((p - vec2(x, y)) * vec2(1., .8)) - r * 1.3, .03), .045);
-        }
-      }
-      return d;
-    }
-    vec3 nama(vec2 p) {
-      float k = smoothstep(1.75, 2.75, w);
-      p.y += 1.08 * smoothstep(3.5, 4.75, w); // ikut naik bersama darah
-      p += (1. - k) * .035 * vec2(sin(p.y * 31. + w * 9.), cos(p.x * 27. + w * 7.)); // beriak saat muncul
-      vec2 uv = (p - kotak.xy) / kotak.zw;
-      if (uv.x < 0. || uv.x > 1. || uv.y < 0. || uv.y > 1.) return vec3(0.);
-      return texture2D(tx, uv).rgb * k;
-    }
-    float tinggi(vec2 p) {
-      float tepi = clamp(-darah(p) / .045, 0., 1.);
-      float alir = derau(p * vec2(6., 3.) + vec2(0., -w * 1.1)) * .65 + derau(p * vec2(15., 8.) + vec2(w * .4, -w * 1.9)) * .35;
-      vec3 t = nama(p);
-      return sqrt(tepi * (2. - tepi)) * .024 + alir * .011 * tepi + smoothstep(.08, .92, t.g) * .03
-        + sin(t.b * 26. - w * 11.) * .0022 * smoothstep(.0, .25, t.b) * (1. - t.r) * (1. - smoothstep(2.3, 3.1, w));
-    }
-    void main() {
-      vec2 p = vec2(gl_FragCoord.x, res.y - gl_FragCoord.y) / res.y;
-      float d = darah(p), px = 1.3 / res.y;
-      float isi = smoothstep(px, -px, d), akhir = 1. - smoothstep(4.65, 5., w);
-      float latar = w < 3.5 ? 1. : .55 * (1. - smoothstep(0., .07, d)); // saat surut, halaman utama terlihat
-      vec3 gelap = w < 3.5 ? vec3(.022, 0., .004) + vec3(.16, 0., .012) * (1. - smoothstep(0., .16, d)) : vec3(0.);
-      if (isi <= 0.) { gl_FragColor = vec4(gelap * latar, latar) * akhir; return; }
-      float e = .0028, h = tinggi(p);
-      vec3 N = normalize(vec3((h - tinggi(p + vec2(e, 0.))) / e, (h - tinggi(p + vec2(0., e))) / e, 1.));
-      vec3 t = nama(p), L1 = normalize(vec3(-.5, -.65, .57)), L2 = normalize(vec3(.75, .15, .5));
-      float arus = derau(p * vec2(3.5, 2.) + vec2(0., -w * .7));
-      vec3 warna = mix(vec3(.13, 0., .006), vec3(.34, 0., .014), arus);
-      warna *= 1. - .78 * smoothstep(.02, .5, t.b) * (1. - t.r); // gelap di sekitar huruf agar nama jelas
-      warna *= 1. - .6 * nama(p - vec2(.014, .018)).r * (1. - t.r);
-      warna = mix(warna, mix(vec3(.62, 0., .02), vec3(1., .055, .09), smoothstep(.15, .95, t.g)), t.r);
-      warna *= .55 + .6 * max(dot(N, L1), 0.);
-      vec3 H1 = normalize(L1 + vec3(0, 0, 1)), H2 = normalize(L2 + vec3(0, 0, 1));
-      warna += vec3(1., .78, .78) * (pow(max(dot(N, H1), 0.), 70.) * .85 + pow(max(dot(N, H2), 0.), 110.) * .5);
-      warna += vec3(.7, .015, .05) * pow(max(dot(N, H2), 0.), 9.) * .4;
-      warna *= 1. - .3 * dot(p - vec2(res.x / res.y * .5, .5), p - vec2(res.x / res.y * .5, .5));
-      float a = mix(latar, 1., isi);
-      gl_FragColor = vec4(mix(gelap * latar, warna, isi), a) * akhir;
-    }`;
-  const program = gl.createProgram();
-  for (const [jenis, kode] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
-    const s = gl.createShader(jenis);
-    gl.shaderSource(s, kode);
-    gl.compileShader(s);
-    gl.attachShader(program, s);
-  }
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
-  gl.useProgram(program);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  const letak = gl.getAttribLocation(program, "p");
-  gl.enableVertexAttribArray(letak);
-  gl.vertexAttribPointer(letak, 2, gl.FLOAT, false, 0, 0);
-  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, teksturNama());
-  for (const [a, b] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
-  const [uRes, uW, uAtas, uKotak] = ["res", "w", "atas", "kotak"].map(u => gl.getUniformLocation(program, u));
-  return {
-    gambar(w) {
-      const skala = Math.min(devicePixelRatio, skalaIntro), L = Math.round(kanvas.clientWidth * skala), T = Math.round(kanvas.clientHeight * skala);
-      if (kanvas.width !== L || kanvas.height !== T) { kanvas.width = L; kanvas.height = T; }
-      const rasio = L / T, lebar = Math.min(rasio * 1.02, 1.2), tinggiNama = lebar * 570 / 900;
-      gl.viewport(0, 0, L, T);
-      gl.uniform2f(uRes, L, T);
-      gl.uniform1f(uW, w);
-      gl.uniform1f(uAtas, $("header").offsetHeight / kanvas.clientHeight);
-      gl.uniform4f(uKotak, rasio / 2 - lebar / 2, .47 - tinggiNama / 2, lebar, tinggiNama);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    },
-    buang() { const x = gl.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); }
-  };
-}
-
-let darahIntro = null, waktuIntro = 0, skalaIntro = 1.25, introTutup = false;
-function lepasHalaman() { // halaman utama sudah boleh dipakai
-  if (!introAktif) return;
-  introAktif = false;
-  latar.forEach(el => el.inert = false);
-  document.documentElement.style.overflow = "";
-  layar.style.pointerEvents = "none";
-  if (!tenang) { $("#putar").click(); hujanUang(); }
-}
-function tutupIntro() {
-  if (introTutup) return;
-  introTutup = true;
-  lepasHalaman();
-  layar.remove();
-  if (darahIntro) darahIntro.buang();
-}
-layar.onclick = () => { // ketuk layar untuk melewati intro
-  lepasHalaman();
-  layar.classList.add("keluar");
-  setTimeout(tutupIntro, tenang ? 0 : 450);
-};
-
-function mulaiIntro() {
-  if (!layar.isConnected) return;
-  try { darahIntro = buatDarahIntro($("#darahIntro")); } catch (e) { console.warn(e); }
-  if (!darahIntro) { // cadangan tanpa WebGL: nama saja
-    layar.classList.add("polos");
-    layar.append(Object.assign(document.createElement("strong"), { textContent: "BIMA" }));
-    return setTimeout(() => layar.click(), 2200);
-  }
-  const kertas = $("#uangIntro"), g = kertas.getContext("2d");
-  kertas.width = innerWidth; kertas.height = innerHeight;
-  const banyak = innerWidth < 700 ? 6 : 12;
-  const lembar = Array.from({ length: banyak }, (_, i) => ({
-    x: (i + acak(.2, .8)) / banyak * innerWidth, y: acak(-innerHeight * .6, -30), v: acak(4, 7),
-    u: acak(.8, 1.3), f: acak(0, 6.3), r: acak(-.6, .6) }));
-  let lalu = null, mulus = false;
-  setTimeout(tutupIntro, 9000); // batas waktu, kalau HP lambat toko tetap terbuka
-  function jalankan(w) {
-    if (!layar.isConnected) return;
-    const dt = lalu === null ? 0 : Math.min((w - lalu) / 1000, .1);
-    if (dt > .04) skalaIntro = Math.max(.6, skalaIntro * .92); // HP lambat: gambar dibuat lebih ringan
-    lalu = w;
-    waktuIntro += dt;
-    const t = tenang ? 3 : waktuIntro;
-    darahIntro.gambar(t);
-    if (!mulus) { layar.style.background = "none"; mulus = true; }
-    g.clearRect(0, 0, kertas.width, kertas.height);
-    if (t > 2.1 && !tenang) {
-      kertas.style.opacity = jepit((4.3 - t) * 2, 0, 1);
-      for (const b of lembar) { b.y += b.v * dt * 60; gambarUang(b, w, g); }
-    }
-    if (tenang) return setTimeout(tutupIntro, 1500);
-    if (t >= 3.5) lepasHalaman();
-    if (t >= 5) return tutupIntro();
-    requestAnimationFrame(jalankan);
-  }
-  requestAnimationFrame(jalankan);
-}
 requestAnimationFrame(() => setTimeout(() => {
-  try { kaos3D = buatKaos3D(); tengkorak = buatTengkorak(); }
-  finally { try { mulaiIntro(); } catch (e) { console.warn(e); tutupIntro(); } }
-}, 60));
+  try { kaos3D = buatKaos3D(); tengkorak = buatTengkorak(); } catch (e) { console.warn(e); }
+  if (!tenang) $("#putar").click();
+}, 40));
 </script>
 </body>
 </html>
